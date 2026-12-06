@@ -1,5 +1,5 @@
 // Tests of check.mjs on a small repository built in a temporary folder. Run with: node --test checks/check.test.mjs
-import { test } from 'node:test';
+import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -32,8 +32,12 @@ const css = `/* contextura.css 0.1.0: the house style. */
 // The design files that are copied to docs/design/0.1.0/ unless a test sets the copy itself.
 const COPIED = ['tokens.json', 'contextura.css', 'example.html'];
 
+// Every repository the tests build lives under one temporary folder, removed when the tests end.
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'core-check-'));
+after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+
 function repo(change = () => {}) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'core-check-'));
+  const root = fs.mkdtempSync(path.join(tmp, 'repo-'));
   const files = {
     'specification.md': '# Specification\n\nVersion 0.18 (draft), 2026-10-21.\n',
     'README.md': '| specification.md | The specification (version 0.18, draft) |\n',

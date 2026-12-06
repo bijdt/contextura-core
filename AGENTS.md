@@ -22,6 +22,8 @@ clients or people, no local paths and no references to internal repositories or 
   specification that explains it.
 - `node checks/check.mjs` checks the rules above that hold between files and runs on every pull request
   (`.github/workflows/check.yml`, tests in `checks/check.test.mjs`). Run it before you open a pull request.
+- A pull request describes its change in its own fragment `changelog.d/<slug>.md` and changes no version number; a
+  release, made only when the owner asks, merges the fragments into `CHANGELOG.md` and numbers them.
 - `PLAN.md` holds the steps, the decisions and the backlog of this repository, in the same public terms as the rest.
 
 ## Git

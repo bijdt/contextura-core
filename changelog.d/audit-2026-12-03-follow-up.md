@@ -1,0 +1,3 @@
+- The workflow pins `actions/checkout` and `actions/setup-node` to a full commit SHA, with the tag as a comment (audit 2026-12-03, E7).
+- The tests of the check remove the temporary repositories they build.
+- `AGENTS.md` says what `changelog.d/` is for and how a release uses it (audit 2026-12-03, E4).
