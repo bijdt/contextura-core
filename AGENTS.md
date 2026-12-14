@@ -2,8 +2,9 @@
 
 This public repository holds the open standard contextura-core: the specification (`specification.md`), the JSON
 Schemas (`schema/`), the conformance cases (`conformance/`), the translation table of 0.15 (`migration/`), the
-house style (`design/`) and the site at https://schema.contextura.io (`docs/`). Everything here is public: no secrets, no personal data, no names of
-clients or people, no local paths and no references to internal repositories or notes.
+house style (`design/`) and the site at https://schema.contextura.io (`docs/`). Everything here is public: no
+secrets, no personal data, no names of clients or people, no local paths and no references to internal repositories
+or notes.
 
 ## How the content changes
 

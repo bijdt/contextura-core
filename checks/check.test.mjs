@@ -159,6 +159,18 @@ test('without tokens.json and contextura.css their rules are skipped', () => {
   })), []);
 });
 
+test('without design/VERSION the version and release rules are skipped, the token rule is not', () => {
+  assert.deepEqual(check(repo((f) => {
+    f['design/VERSION'] = null;
+    f['design/README.md'] = 'No version.\n';
+    f['docs/design/0.1.0/tokens.json'] = tokens.replace('4px', '5px');
+  })), []);
+  assert.match(errors((f) => {
+    f['design/VERSION'] = null;
+    f['design/contextura.css'] = css.replace('--ctx-space-1: 4px', '--ctx-space-1: 5px');
+  }), /:root --ctx-space-1 is 5px, tokens\.json has 4px/);
+});
+
 test('without the specification or the README the version rule is skipped', () => {
   assert.deepEqual(check(repo((f) => { f['specification.md'] = null; })), []);
   assert.deepEqual(check(repo((f) => { f['README.md'] = null; })), []);
