@@ -57,11 +57,18 @@ function publishedListed(json, index, errors) {
   }
 }
 
+// The design files the rules compare, each read once: VERSION (trimmed), tokens.json (parsed) and contextura.css.
+function designFiles(root, json) {
+  return {
+    version: read(root, 'design/VERSION')?.trim(),
+    tokens: json.get('design/tokens.json'),
+    css: read(root, 'design/contextura.css'),
+  };
+}
+
 // design/VERSION is at the top of tokens.json, contextura.css, the README and the example pages.
-function designVersion(root, version, json, errors) {
-  const tokens = json.get('design/tokens.json');
+function designVersion(root, { version, tokens, css }, errors) {
   if (tokens && tokens.$extensions?.['io.contextura.design']?.version !== version) errors.push(`design/tokens.json: version is not ${version}`);
-  const css = read(root, 'design/contextura.css');
   if (css !== null && !css.startsWith(`/* contextura.css ${version}`)) errors.push(`design/contextura.css: version at the top is not ${version}`);
   const readme = read(root, 'design/README.md');
   if (readme !== null && !readme.includes(`Version ${version} `)) errors.push(`design/README.md: does not name version ${version}`);
@@ -91,9 +98,7 @@ function tokenVariables(tokens) {
 
 // tokens.json and contextura.css carry the same values: the light tokens in :root, the dark colours in both dark
 // blocks (the media query and data-theme="dark"). Quotes around font names do not count.
-function designTokens(root, json, errors) {
-  const tokens = json.get('design/tokens.json');
-  const css = read(root, 'design/contextura.css');
+function designTokens({ tokens, css }, errors) {
   if (!tokens || css === null) return;
   const norm = (v) => v.replace(/"/g, '').toLowerCase();
   const want = tokenVariables(tokens);
@@ -146,12 +151,12 @@ export function check(root) {
   const index = read(root, 'docs/index.html') ?? '';
   schemasPublished(root, json, errors);
   publishedListed(json, index, errors);
-  const version = read(root, 'design/VERSION')?.trim();
-  if (version) {
-    designVersion(root, version, json, errors);
-    designReleased(root, version, index, errors);
+  const design = designFiles(root, json);
+  if (design.version) {
+    designVersion(root, design, errors);
+    designReleased(root, design.version, index, errors);
   }
-  designTokens(root, json, errors);
+  designTokens(design, errors);
   specVersion(root, errors);
   return errors;
 }

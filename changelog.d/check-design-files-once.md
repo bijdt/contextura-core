@@ -1,0 +1,2 @@
+- The check (`checks/check.mjs`) reads `design/VERSION`, `tokens.json` and `contextura.css` once and hands them to the design rules; a new test fixes that without `design/VERSION` the version and release rules are skipped and the token rule still runs. No rule changed.
+- `AGENTS.md`: the first paragraph is wrapped like the rest of the file (audit 2026-12-12, G7).
