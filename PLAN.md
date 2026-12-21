@@ -28,16 +28,23 @@ the source.
 | 2 | Format in English (0.15), with the migration from the Dutch names of 0.14 | klaar | `migration/nl-en.json` |
 | 3 | `main` only through a pull request | klaar | `AGENTS.md`, ruleset "main via pull request" on GitHub |
 | 4 | House style `design/` 0.1.0, released and published | klaar | tag `design-0.1.0`, `docs/design/0.1.0/` |
-| 5 | Audit 2026-10-22 | klaar | `docs/audit-2026-10-22.md`; findings followed up below |
+| 5 | Audit 2026-10-22 | klaar | `audits/audit-2026-10-22.md`; findings followed up below |
 | 6 | Follow up the audit of 2026-10-22: this plan, the findings as rows, how the site deploys and what is live | klaar | PR #7 |
 | 7 | Version 1.0: the reference implementation and the runner of the conformance cases move into this repository | open · later | when the specification is 1.0 |
-| 8 | Audit 2026-11-25 | klaar | `docs/audit-2026-11-25.md`; findings D1 to D8, nothing fixed; PR #10; D1 waits for a choice of the owner |
+| 8 | Audit 2026-11-25 | klaar | `audits/audit-2026-11-25.md`; findings D1 to D8, nothing fixed; PR #10; D1 waits for a choice of the owner |
+| 9 | Audit 2026-12-03 | klaar | `audits/audit-2026-12-03.md`; PR #12 |
+| 10 | Follow up E4 and E7 of 2026-12-03 | klaar | PR #13 |
+| 11 | Audit 2026-12-12 | klaar | `audits/audit-2026-12-12.md`; PR #14 |
+| 12 | Follow up G7 of 2026-12-12 | klaar | PR #15 |
+| 13 | Audit 2026-12-20 | klaar | `audits/audit-2026-12-20.md`; findings H1 to H8, nothing fixed; PR #16 |
+| 14 | Audit reports out of the site: `docs/audit-*.md` moved to `audits/` | klaar | finding G1 of 2026-12-12 (also C1, D1, E2) |
+| 15 | Shared working-environment layer: a publication scan of what it adds, then synchronise it | open · later | decision of 2026-12-20; nothing internal may land in this public repository |
 
 Status: `open`, `bezig`, `klaar`, `geparkeerd`, followed by the priority: `· nu`, `· later` or `· parkeren`.
 
 ## Backlog
 
-The findings of the audit of 2026-10-22 (`docs/audit-2026-10-22.md`), numbered as there.
+The findings of the audit of 2026-10-22 (`audits/audit-2026-10-22.md`), numbered as there.
 
 | # | Finding | Status | Note |
 |---|---|---|---|
@@ -60,3 +67,5 @@ The findings of the audit of 2026-10-22 (`docs/audit-2026-10-22.md`), numbered a
 | 2026-10-24 | The check compares a design version with `design/` only once it is released (`docs/design/<VERSION>/` exists) | work on a next design version happens in `design/` before it is released |
 | 2026-10-24 | What is live on schema.contextura.io is the commit of the latest Pages build | Pages builds `docs/` on `main` by itself; the build's commit is what is served |
 | 2026-10-27 | The check compares every token of `tokens.json` that has a CSS variable with `contextura.css`, both ways: light tokens in `:root`, dark colours in both dark blocks; font weights have no variable, quotes around font names do not count | `AGENTS.md` says the two files carry the same values; until now only an audit by hand checked it |
+| 2026-12-20 | Audit reports live in `audits/`, outside `docs/`; `AGENTS.md` says so | `docs/` is the site, and the reports were served next to the standard (finding C1, open since 2026-10-30) |
+| 2026-12-20 | The shared working-environment layer is synchronised into this repository, but only after a publication scan of what it adds | the same layer in every repository; this one is public, so nothing internal may come with it |

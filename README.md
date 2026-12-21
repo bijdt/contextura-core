@@ -19,6 +19,7 @@ the same way.
 | [`migration/`](migration/) | The translation table from the Dutch names of 0.14 to the English names of 0.15 (`nl-en.json`), used by readers and by the migration |
 | [`design/`](design/) | The house style: design tokens, a stylesheet with the parts of the metro map, and examples; its own version (0.1.0) |
 | [`checks/`](checks/) | The check of the rules between files (`node checks/check.mjs`), run on every pull request |
+| [`audits/`](audits/) | The audit reports of this repository, kept out of the site |
 | [`PLAN.md`](PLAN.md) | Steps, decisions and backlog of this repository |
 | [`docs/`](docs/) | The site at https://schema.contextura.io: every schema at its `$id` (`<name>/<version>.json`), made from `schema/` |
 

@@ -2,9 +2,9 @@
 
 This public repository holds the open standard contextura-core: the specification (`specification.md`), the JSON
 Schemas (`schema/`), the conformance cases (`conformance/`), the translation table of 0.15 (`migration/`), the
-house style (`design/`) and the site at https://schema.contextura.io (`docs/`). Everything here is public: no
-secrets, no personal data, no names of clients or people, no local paths and no references to internal repositories
-or notes.
+house style (`design/`), the site at https://schema.contextura.io (`docs/`) and the audit reports (`audits/`).
+Everything here is public: no secrets, no personal data, no names of clients or people, no local paths and no
+references to internal repositories or notes.
 
 ## How the content changes
 
@@ -25,6 +25,8 @@ or notes.
   (`.github/workflows/check.yml`, tests in `checks/check.test.mjs`). Run it before you open a pull request.
 - A pull request describes its change in its own fragment `changelog.d/<slug>.md` and changes no version number; a
   release, made only when the owner asks, merges the fragments into `CHANGELOG.md` and numbers them.
+- An audit report goes to `audits/audit-<date>.md`, never to `docs/`: everything in `docs/` is served on the site,
+  and the site holds only the standard.
 - `PLAN.md` holds the steps, the decisions and the backlog of this repository, in the same public terms as the rest.
 
 ## Git
