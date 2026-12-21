@@ -44,7 +44,7 @@ Status: `open`, `bezig`, `klaar`, `geparkeerd`, followed by the priority: `· nu
 
 ## Backlog
 
-The findings of the audit of 2026-10-22 (`audits/audit-2026-10-22.md`), numbered as there.
+The findings of the audits of 2026-10-22 (`audits/audit-2026-10-22.md`) and 2026-12-20 (`audits/audit-2026-12-20.md`), numbered as there.
 
 | # | Finding | Status | Note |
 |---|---|---|---|
@@ -57,6 +57,9 @@ The findings of the audit of 2026-10-22 (`audits/audit-2026-10-22.md`), numbered
 | A7 | The language of commit messages is not set | klaar | `AGENTS.md`, section Git: commit messages and pull requests in English |
 | B1 | The check does not compare `tokens.json` with `contextura.css` | klaar | from A1; `designTokens` in `checks/check.mjs`, with tests |
 | B2 | The check does not compare `design/VERSION` with the top of the design files, and several of its branches have no test | klaar | `designVersion` in `checks/check.mjs`; every error the check reports now has a test |
+| H1 | The check passes when a published schema changes or disappears (audit 2026-12-20) | open · later | 2026-12-21: links in `docs/index.html` without a file are now reported (`indexLinks`). Still open: fail in CI when a pull request modifies or deletes a published file that exists on `main` |
+| H6 | The check does not see a missing date at the top of the specification (audit 2026-12-20) | klaar | 2026-12-21: `specVersion` requires `Version <number> (...), YYYY-MM-DD` |
+| H7 | The check reads files git ignores under `.claude/` (audit 2026-12-20) | klaar | 2026-12-21: `.claude` in `SKIP` |
 
 ## Decisions
 

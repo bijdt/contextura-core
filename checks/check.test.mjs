@@ -94,6 +94,18 @@ test('a published file at the wrong path or missing from the index is reported',
   assert.match(e, /docs\/note\/2\.json: not listed in docs\/index\.html/);
 });
 
+test('a local link of the index without a file is reported; URLs and anchors are not followed', () => {
+  const index = '<a href="note/1.json">note</a> <a href="design/0.1.0/tokens.json">tokens</a> <a href="design/0.1.0/">design</a>'
+    + ' <a href="https://example.org/x.json">site</a> <a href="#top">top</a> <a href="note/1.json#types">part</a>';
+  assert.deepEqual(check(repo((f) => { f['docs/index.html'] = index; })), []);
+  const e = errors((f) => { f['docs/index.html'] = `${index} <a href="twin/1.json">twin</a>`; });
+  assert.equal(e, 'docs/index.html: links to twin/1.json, which does not exist');
+});
+
+test('files under .claude/ are not read', () => {
+  assert.deepEqual(check(repo((f) => { f['.claude/worktrees/copy/broken.json'] = '{'; })), []);
+});
+
 test('a released design version that differs from design/ is reported', () => {
   const e = errors((f) => {
     f['docs/design/0.1.0/tokens.json'] = tokens.replace('4px', '5px');
@@ -145,6 +157,13 @@ test('a specification without a version at the top is reported', () => {
   assert.match(errors((f) => { f['specification.md'] = '# Specification\n'; }), /specification\.md: no "Version <number>" at the top/);
 });
 
+test('a specification without a date after its version is reported', () => {
+  for (const top of ['Version 0.18 (draft).', 'Version 0.18 (draft), October 2026.', 'Version 0.18, 2026-1-2.']) {
+    assert.equal(errors((f) => { f['specification.md'] = `# Specification\n\n${top}\n`; }), 'specification.md: no date (YYYY-MM-DD) after "Version 0.18"');
+  }
+  assert.deepEqual(check(repo((f) => { f['specification.md'] = '# Specification\n\nVersion 0.18, 2026-10-21.\n'; })), []);
+});
+
 test('a README that names another version of the specification is reported', () => {
   assert.match(errors((f) => { f['README.md'] = '(version 0.17, draft)'; }), /README\.md: does not name version 0\.18/);
 });
@@ -156,6 +175,7 @@ test('without docs/index.html every published file is reported as not listed', (
 test('without tokens.json and contextura.css their rules are skipped', () => {
   assert.deepEqual(check(repo((f) => {
     for (const n of ['tokens.json', 'contextura.css']) f[`design/${n}`] = f[`docs/design/0.1.0/${n}`] = null;
+    f['docs/index.html'] = f['docs/index.html'].replace('tokens.json', 'example.html');
   })), []);
 });
 

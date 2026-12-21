@@ -1,14 +1,16 @@
 // Checks the rules of AGENTS.md that hold between files: every JSON file parses, every schema in schema/ is published
 // byte for byte under docs/ at its $id, every published JSON file sits at the path of its $id and is listed in
-// docs/index.html, design/VERSION is at the top of every design file, tokens.json and contextura.css carry the same
-// values, a released design version equals design/, and the README names the version of the specification.
+// docs/index.html, every local link of docs/index.html points to a file, design/VERSION is at the top of every design
+// file, tokens.json and contextura.css carry the same values, a released design version equals design/, and the
+// specification states its number and date at the top, with the README naming the same number.
 // Node 22 or later, no dependencies. Usage: node checks/check.mjs [root]; exits 1 with one line per error.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const SITE = 'https://schema.contextura.io/';
-const SKIP = new Set(['.git', 'node_modules']);
+// Folders the check never reads: git's own, dependencies, and local agent files (.claude/worktrees/ holds whole copies).
+const SKIP = new Set(['.git', 'node_modules', '.claude']);
 
 function walk(dir) {
   const out = [];
@@ -54,6 +56,14 @@ function publishedListed(json, index, errors) {
     const at = file.slice('docs/'.length);
     if (doc.$id !== SITE + at) errors.push(`${file}: $id ${doc.$id} does not match its path`);
     if (!index.includes(`href="${at}"`)) errors.push(`${file}: not listed in docs/index.html`);
+  }
+}
+
+// Every local link of the index (not a URL, not an anchor) points to a file or folder under docs/.
+function indexLinks(root, index, errors) {
+  for (const [, href] of index.matchAll(/href="([^"]*)"/g)) {
+    if (/^([a-z][a-z0-9+.-]*:|#|\/\/)/i.test(href)) continue;
+    if (!fs.existsSync(path.join(root, 'docs', href.split('#')[0]))) errors.push(`docs/index.html: links to ${href}, which does not exist`);
   }
 }
 
@@ -135,14 +145,16 @@ function designReleased(root, version, index, errors) {
   if (!index.includes(`href="design/${version}/`)) errors.push(`docs/design/${version}/: not listed in docs/index.html`);
 }
 
-// The README names the version at the top of the specification.
+// The specification states its number and date at the top (Version <number> (...), YYYY-MM-DD) and the README names
+// the same number.
 function specVersion(root, errors) {
   const spec = read(root, 'specification.md');
   const readme = read(root, 'README.md');
   if (spec === null || readme === null) return;
-  const m = spec.match(/^Version (\d+\.\d+)/m);
-  if (!m) errors.push('specification.md: no "Version <number>" at the top');
-  else if (!readme.includes(`version ${m[1]}`)) errors.push(`README.md: does not name version ${m[1]} of the specification`);
+  const m = spec.match(/^Version (\d+\.\d+)(.*)$/m);
+  if (!m) { errors.push('specification.md: no "Version <number>" at the top'); return; }
+  if (!/^( \([^)]*\))?, \d{4}-\d{2}-\d{2}\b/.test(m[2])) errors.push(`specification.md: no date (YYYY-MM-DD) after "Version ${m[1]}"`);
+  if (!readme.includes(`version ${m[1]}`)) errors.push(`README.md: does not name version ${m[1]} of the specification`);
 }
 
 export function check(root) {
@@ -151,6 +163,7 @@ export function check(root) {
   const index = read(root, 'docs/index.html') ?? '';
   schemasPublished(root, json, errors);
   publishedListed(json, index, errors);
+  indexLinks(root, index, errors);
   const design = designFiles(root, json);
   if (design.version) {
     designVersion(root, design, errors);

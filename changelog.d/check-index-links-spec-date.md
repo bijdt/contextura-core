@@ -1,0 +1,1 @@
+- The check (`checks/check.mjs`) reports a local link in `docs/index.html` that points to no file, requires a date after the version at the top of the specification (`Version <number> (...), YYYY-MM-DD`), and no longer reads `.claude/`, where git-ignored copies of the repository can live (audit 2026-12-20, H1 in part, H6 and H7). Each rule has a test; coverage stays at 100%.
