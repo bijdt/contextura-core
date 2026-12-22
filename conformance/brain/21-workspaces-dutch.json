@@ -1,0 +1,21 @@
+{
+  "description": "The messages of an invalid workspaces.json in Dutch, and its old name werkplekken.json with a warning.",
+  "function": "brain.check",
+  "input": {
+    "language": "nl",
+    "files": {
+      "brain.json": "{\"language\": \"nl\"}\n",
+      "werkplekken.json": "{\n  \"version\": 1,\n  \"workspaces\": [\n    {\n      \"id\": \"laptop\",\n      \"kind\": \"device\",\n      \"owner\": \"ann\",\n      \"seen\": \"2026-01-01\"\n    }\n  ]\n}\n"
+    }
+  },
+  "expected": {
+    "werkplekken.json": {
+      "errors": [
+        "workspace 1: owner is geen partij-id (person:, household: of company: met een slug)"
+      ],
+      "warnings": [
+        "oude naam 'werkplekken.json': gebruik 'workspaces.json'"
+      ]
+    }
+  }
+}

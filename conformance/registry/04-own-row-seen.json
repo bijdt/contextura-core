@@ -1,0 +1,18 @@
+{
+  "description": "The same row seen again within 7 days keeps its day (no change); after 7 days, or when a field changes, seen moves on.",
+  "function": "workspaces.ownRow",
+  "input": {
+    "catalog": "{\n  \"version\": 1,\n  \"workspaces\": [\n    {\n      \"id\": \"laptop\",\n      \"kind\": \"device\",\n      \"owner\": \"person:ann\",\n      \"seen\": \"2026-01-01\"\n    }\n  ]\n}\n",
+    "row": {
+      "id": "laptop",
+      "kind": "device",
+      "owner": "person:ann",
+      "seen": "2026-01-07"
+    }
+  },
+  "expected": {
+    "text": "{\n  \"version\": 1,\n  \"workspaces\": [\n    {\n      \"id\": \"laptop\",\n      \"kind\": \"device\",\n      \"owner\": \"person:ann\",\n      \"seen\": \"2026-01-01\"\n    }\n  ]\n}\n",
+    "changed": false,
+    "errors": []
+  }
+}

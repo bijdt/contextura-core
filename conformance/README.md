@@ -25,8 +25,11 @@ Each case is a file `<group>/<name>.json`:
 | `twin.score` | `log` (the log of `twin.json`), optional `gaps` (the gaps of the brain) | the score: `total`, `layers`, `domains` |
 | `app.gallery` | `app`: the content of `app.json` | per app id the gallery fields, with `warnings` for old names |
 | `legacy.normalize` | `kind` (a kind of the table under `json`) and `value` | `value` with the new names and `warnings` |
+| `tile.read` | `tile`: what the command of a project prints | the tile as the reader keeps it, for project `p` at time 0 (`1970-01-01T00:00:00.000Z`) |
+| `tile.check` | `tile` | what the reader would drop, cut short or replace, and the old names; empty when the tile arrives as delivered |
+| `workspaces.ownRow` | `catalog`: the text of `workspaces.json` (`null` without the file), `row`: the own row of the workspace | `text` (the catalog with the own row in it), `changed` and `errors` (an invalid catalog stays as it was) |
 
-JSON files at the root (`bundles.json`, `readers.json`, `twin.json`, `brain.json`, `metrics.json`) are text in
+JSON files at the root (`bundles.json`, `readers.json`, `twin.json`, `brain.json`, `metrics.json`, `workspaces.json`) are text in
 `files`; attachments are the paths under `attachments/` and `client/<client>/attachments/`. The check of a brain
 depends on the day (no date in the future): the cases use only dates in the past, or a date far in the future.
 

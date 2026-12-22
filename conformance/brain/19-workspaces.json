@@ -1,0 +1,10 @@
+{
+  "description": "The catalog workspaces.json: a valid catalog has nothing; fixed fields (no path, no secret), a slug as id once, a kind, the owner and members as party ids and seen as a date.",
+  "function": "brain.check",
+  "input": {
+    "files": {
+      "workspaces.json": "{\n  \"version\": 1,\n  \"workspaces\": [\n    {\n      \"id\": \"laptop\",\n      \"kind\": \"device\",\n      \"owner\": \"person:ann\",\n      \"seen\": \"2026-01-01\"\n    },\n    {\n      \"id\": \"household-account\",\n      \"kind\": \"organization\",\n      \"owner\": \"household:ann-and-bo\",\n      \"members\": [\n        {\n          \"party\": \"person:ann\",\n          \"role\": \"member\"\n        },\n        {\n          \"party\": \"person:bo\",\n          \"role\": \"reader\"\n        }\n      ],\n      \"seen\": \"2026-01-02\"\n    }\n  ]\n}\n"
+    }
+  },
+  "expected": {}
+}

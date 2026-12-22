@@ -1,0 +1,138 @@
+{
+  "description": "The same tile with every text one character longer than tile/3 allows: the reader cuts each one short, and checkTile names each place.",
+  "function": "tile.check",
+  "input": {
+    "tile": {
+      "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "color": "green",
+      "icon": "leaf",
+      "summary": {
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "sub": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "state": "good"
+      },
+      "blocks": [
+        {
+          "kind": "bars",
+          "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "values": [
+            1,
+            2
+          ],
+          "labels": [
+            "xxxxxxxxxxxxx",
+            "b"
+          ],
+          "legend": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "kind": "list",
+          "items": [
+            {
+              "id": "a",
+              "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "sub": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "value": "xxxxxxxxxxxxxxxxxxxxxxxxx"
+            }
+          ],
+          "add": "new",
+          "button": "xxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "kind": "grid",
+          "cells": [
+            {
+              "label": "xxxxxxxxxxxxxxxxxxxxxxxxx",
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "kind": "chips",
+          "items": [
+            "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          ]
+        },
+        {
+          "kind": "map",
+          "viewBox": [
+            0,
+            0,
+            10,
+            10
+          ],
+          "shapes": [
+            {
+              "shape": "polygon",
+              "role": "bed",
+              "id": "b1",
+              "label": "xxxxxxxxxxxxx",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ],
+          "labels": [
+            {
+              "x": 1,
+              "y": 1,
+              "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            }
+          ],
+          "weeks": [
+            {
+              "label": "xxxxxxxxxxxxxxxxxxxxx",
+              "cells": {
+                "b1": {
+                  "color": "green"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "actions": [
+        {
+          "id": "go",
+          "label": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "confirm": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ]
+    }
+  },
+  "expected": [
+    "title: cut short",
+    "summary.text: cut short",
+    "summary.sub: cut short",
+    "blocks[0].title: cut short",
+    "blocks[0].labels[0]: cut short",
+    "blocks[0].legend: cut short",
+    "blocks[1].items[0].text: cut short",
+    "blocks[1].items[0].sub: cut short",
+    "blocks[1].items[0].value: cut short",
+    "blocks[1].button: cut short",
+    "blocks[2].cells[0].label: cut short",
+    "blocks[3].items[0]: cut short",
+    "blocks[4].shapes[0].label: cut short",
+    "blocks[4].labels[0].text: cut short",
+    "blocks[4].weeks[0].label: cut short",
+    "blocks[5].text: cut short",
+    "actions[0].label: cut short",
+    "actions[0].confirm: cut short"
+  ]
+}

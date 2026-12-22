@@ -1,0 +1,132 @@
+{
+  "description": "tile/3: chat on an action is a chat button, on the tile, in a question and in a list. The reader keeps only id, label and chat (confirm, danger and input fall away); a chat button without text is dropped, never a server action instead.",
+  "function": "tile.read",
+  "input": {
+    "tile": {
+      "title": "Premiums",
+      "summary": {
+        "text": "Two requests open"
+      },
+      "actions": [
+        {
+          "id": "new",
+          "label": "New request",
+          "chat": "I want to file a new premium request for "
+        },
+        {
+          "id": "refresh",
+          "label": "Refresh"
+        },
+        {
+          "id": "empty",
+          "label": "Empty",
+          "chat": "  "
+        }
+      ],
+      "blocks": [
+        {
+          "kind": "question",
+          "text": "Ask the installer for a quote?",
+          "actions": [
+            {
+              "id": "ask",
+              "label": "Ask in the chat",
+              "chat": "Write a mail to the installer for a quote",
+              "confirm": "Sure?",
+              "danger": true
+            }
+          ]
+        },
+        {
+          "kind": "list",
+          "items": [
+            {
+              "id": "r1",
+              "text": "Heat pump"
+            }
+          ],
+          "actions": [
+            {
+              "id": "more",
+              "label": "Ask more",
+              "chat": "What do I still need for ",
+              "input": {
+                "kind": "number",
+                "label": "Amount"
+              }
+            },
+            {
+              "id": "set",
+              "label": "Set",
+              "input": {
+                "kind": "number",
+                "label": "Amount",
+                "min": 0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "id": "p",
+    "project": "p",
+    "title": "Premiums",
+    "color": "gray",
+    "icon": "square",
+    "summary": {
+      "text": "Two requests open"
+    },
+    "blocks": [
+      {
+        "kind": "question",
+        "text": "Ask the installer for a quote?",
+        "actions": [
+          {
+            "id": "ask",
+            "label": "Ask in the chat",
+            "chat": "Write a mail to the installer for a quote"
+          }
+        ]
+      },
+      {
+        "kind": "list",
+        "items": [
+          {
+            "id": "r1",
+            "text": "Heat pump"
+          }
+        ],
+        "actions": [
+          {
+            "id": "more",
+            "label": "Ask more",
+            "chat": "What do I still need for"
+          },
+          {
+            "id": "set",
+            "label": "Set",
+            "input": {
+              "kind": "number",
+              "label": "Amount",
+              "min": 0
+            }
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "new",
+        "label": "New request",
+        "chat": "I want to file a new premium request for"
+      },
+      {
+        "id": "refresh",
+        "label": "Refresh"
+      }
+    ],
+    "refreshed": "1970-01-01T00:00:00.000Z"
+  }
+}

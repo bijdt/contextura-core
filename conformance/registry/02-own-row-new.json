@@ -1,0 +1,18 @@
+{
+  "description": "The own row in a brain without workspaces.json: the catalog is made with only that row.",
+  "function": "workspaces.ownRow",
+  "input": {
+    "catalog": null,
+    "row": {
+      "id": "laptop",
+      "kind": "device",
+      "owner": "person:ann",
+      "seen": "2026-01-01"
+    }
+  },
+  "expected": {
+    "text": "{\n  \"version\": 1,\n  \"workspaces\": [\n    {\n      \"id\": \"laptop\",\n      \"kind\": \"device\",\n      \"owner\": \"person:ann\",\n      \"seen\": \"2026-01-01\"\n    }\n  ]\n}\n",
+    "changed": true,
+    "errors": []
+  }
+}
