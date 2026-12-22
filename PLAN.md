@@ -17,8 +17,8 @@ the source.
 - **What is live**: the commit of the latest Pages build, read with
   `gh api repos/bijdt/contextura-core/pages/builds/latest --jq '.status, .commit'`. Live equals `main` when that build
   has status `built` and its commit is `origin/main`. Only changes under `docs/` change the site.
-- On 2026-12-22 the latest build is `e53bbac` (`built`), equal to `main` at that moment; the site shows
-  "Version 0.21".
+- On 2026-12-22 the latest build is `c9f76e4` (`built`), equal to `main` at that moment; the site shows
+  "Version 0.22".
 
 ## Steps
 
@@ -41,6 +41,7 @@ the source.
 | 15 | Shared working-environment layer: a publication scan of what it adds, then synchronise it | open · later | decision of 2026-12-20; nothing internal may land in this public repository |
 | 16 | Specification 0.20 with the schemas `tile/3` and `workspaces/1` | klaar | PR #19, 2026-12-22 |
 | 17 | Specification 0.21: a class and an expiry date per recipient for a persona note and a pack; no schema changes | klaar | PR #20, 2026-12-22; live the same day |
+| 18 | Specification 0.22: `imported-from` on a note (schema `note/4`) and a stricter stoplist | klaar | PR #23, 2026-12-22; live the same day |
 
 Status: `open`, `bezig`, `klaar`, `geparkeerd`, followed by the priority: `· nu`, `· later` or `· parkeren`.
 
