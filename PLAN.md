@@ -17,8 +17,8 @@ the source.
 - **What is live**: the commit of the latest Pages build, read with
   `gh api repos/bijdt/contextura-core/pages/builds/latest --jq '.status, .commit'`. Live equals `main` when that build
   has status `built` and its commit is `origin/main`. Only changes under `docs/` change the site.
-- On 2026-10-24 the latest build is `b348dbb` (`built`), equal to `main`: specification 0.18, the twelve current schemas,
-  the schemas of 0.14 to 0.17 and design 0.1.0.
+- On 2026-12-22 the latest build is `e53bbac` (`built`), equal to `main` at that moment; the site shows
+  "Version 0.21".
 
 ## Steps
 
@@ -39,6 +39,8 @@ the source.
 | 13 | Audit 2026-12-20 | klaar | `audits/audit-2026-12-20.md`; findings H1 to H8, nothing fixed; PR #16 |
 | 14 | Audit reports out of the site: `docs/audit-*.md` moved to `audits/` | klaar | finding G1 of 2026-12-12 (also C1, D1, E2) |
 | 15 | Shared working-environment layer: a publication scan of what it adds, then synchronise it | open · later | decision of 2026-12-20; nothing internal may land in this public repository |
+| 16 | Specification 0.20 with the schemas `tile/3` and `workspaces/1` | klaar | PR #19, 2026-12-22 |
+| 17 | Specification 0.21: a class and an expiry date per recipient for a persona note and a pack; no schema changes | klaar | PR #20, 2026-12-22; live the same day |
 
 Status: `open`, `bezig`, `klaar`, `geparkeerd`, followed by the priority: `· nu`, `· later` or `· parkeren`.
 
