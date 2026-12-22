@@ -1,0 +1,18 @@
+{
+  "description": "An internal note is never for everyone and has a date per recipient; expires names a recipient once, that is in recipients, with an existing date.",
+  "function": "persona.scan",
+  "input": {
+    "path": "methods/small-steps.md",
+    "text": "---\nname: small-steps\ndescription: \"How I work\"\ntype: note\nsource: own\nstatus: distilled\nupdated: 2026-01-02\nscope: persona\ncategory: methods\nrecipients: [private, everyone]\nclass: internal\nexpires: [private 2099-02-30, other 2099-01-01, other 2099-01-01]\n---\n\nFirst look, then act.\n"
+  },
+  "expected": {
+    "refusals": [
+      "expires: 'private 2099-02-30' is not '<recipient> YYYY-MM-DD'",
+      "expires: other is not in recipients",
+      "expires: other appears twice",
+      "class internal: not for everyone, name each recipient"
+    ],
+    "warnings": [],
+    "signature": null
+  }
+}

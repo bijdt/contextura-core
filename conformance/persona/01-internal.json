@@ -1,0 +1,14 @@
+{
+  "description": "An internal note with a date for every recipient is let through; the signature covers class and expires.",
+  "function": "persona.scan",
+  "input": {
+    "path": "methods/small-steps.md",
+    "text": "---\nname: small-steps\ndescription: \"How I work\"\ntype: note\nsource: own\nstatus: distilled\nupdated: 2026-01-02\nscope: persona\ncategory: methods\nrecipients: [private, work]\nclass: internal\nexpires: [private 2099-12-31, work 2099-06-30]\n---\n\nFirst look, then act.\n",
+    "recipient": "work"
+  },
+  "expected": {
+    "refusals": [],
+    "warnings": [],
+    "signature": "16340c8fbf757fb7ed0d574c3655770d71f700e19498f0859be033b962ccd02d"
+  }
+}

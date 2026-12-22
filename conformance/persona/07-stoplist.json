@@ -1,0 +1,25 @@
+{
+  "description": "The stoplist refuses a compound, a possessive, an abbreviation in front of a word and a name in the file name.",
+  "function": "persona.scan",
+  "input": {
+    "path": "methods/samplename-steps.md",
+    "rules": {
+      "stoplist": [
+        "Samplename",
+        "Exco",
+        "QXZ",
+        "Elsewhere"
+      ]
+    },
+    "text": "---\nname: samplename-steps\ndescription: \"How I work\"\ntype: note\nsource: own\nstatus: distilled\nupdated: 2026-01-02\nscope: persona\ncategory: methods\nrecipients: [private]\nclass: open\n---\n\nThis is how Excos plan and the QXZaccount work.\n"
+  },
+  "expected": {
+    "refusals": [
+      "stoplist: 'Samplename'",
+      "stoplist: 'Exco'",
+      "stoplist: 'QXZ'"
+    ],
+    "warnings": [],
+    "signature": null
+  }
+}

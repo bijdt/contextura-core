@@ -1,0 +1,16 @@
+{
+  "description": "A confidential note never crosses as a copy.",
+  "function": "persona.scan",
+  "input": {
+    "path": "methods/small-steps.md",
+    "text": "---\nname: small-steps\ndescription: \"How I work\"\ntype: note\nsource: own\nstatus: distilled\nupdated: 2026-01-02\nscope: persona\ncategory: methods\nrecipients: [private, work]\nclass: confidential\n---\n\nFirst look, then act.\n",
+    "recipient": "private"
+  },
+  "expected": {
+    "refusals": [
+      "class confidential: never a copy"
+    ],
+    "warnings": [],
+    "signature": null
+  }
+}

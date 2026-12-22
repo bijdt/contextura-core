@@ -1,0 +1,22 @@
+{
+  "description": "One day later it may not.",
+  "function": "persona.crossing",
+  "input": {
+    "data": {
+      "class": "internal",
+      "recipients": [
+        "work"
+      ],
+      "expires": [
+        "work 2027-06-30"
+      ]
+    },
+    "recipients": [
+      "work"
+    ],
+    "day": "2027-07-01"
+  },
+  "expected": [
+    "expired for work on 2027-06-30"
+  ]
+}
