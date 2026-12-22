@@ -1,0 +1,1 @@
+- `AGENTS.md`: a pull request that touches only `PLAN.md` and `changelog.d/` may be merged by whoever opened it, once the checks have passed.

@@ -34,7 +34,9 @@ references to internal repositories or notes.
 - `main` is protected: every change goes through a pull request, and the owner merges it. Never push to `main`
   directly, never force-push, never delete `main`.
 - Open the pull request as a draft, mark it ready with `gh pr ready` when it is complete, and leave it open for
-  review. Do not merge your own pull request.
+  review. Do not merge your own pull request, with one exception:
+  a pull request that touches only `PLAN.md` and files in `changelog.d/` may be merged by whoever opened it, once the
+  checks have passed.
 - A new version of the specification (its number at the top, the README, a tag) is released only when the owner asks
   for it.
 - Commits use the identity configured in this clone (the organization), never a personal name. Commit messages and
