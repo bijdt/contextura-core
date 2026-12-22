@@ -1,0 +1,20 @@
+{
+  "description": "What falls under never in bundles.json is closed, whatever its class.",
+  "function": "persona.crossing",
+  "input": {
+    "data": {
+      "class": "open",
+      "recipients": [
+        "everyone"
+      ]
+    },
+    "recipients": [
+      "private"
+    ],
+    "day": "2027-06-30",
+    "never": true
+  },
+  "expected": [
+    "class closed: never a copy"
+  ]
+}

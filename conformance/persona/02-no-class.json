@@ -1,0 +1,15 @@
+{
+  "description": "Without a class a note is valid, with a warning.",
+  "function": "persona.scan",
+  "input": {
+    "path": "methods/small-steps.md",
+    "text": "---\nname: small-steps\ndescription: \"How I work\"\ntype: note\nsource: own\nstatus: distilled\nupdated: 2026-01-02\nscope: persona\ncategory: methods\nrecipients: [private, work]\n---\n\nFirst look, then act.\n"
+  },
+  "expected": {
+    "refusals": [],
+    "warnings": [
+      "no class: without a class nothing crosses"
+    ],
+    "signature": "02f5c6a5911a197c941f1f1a4e62fe55410907a82ccb4b56dce7d8f7dee43230"
+  }
+}

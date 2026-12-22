@@ -1,0 +1,19 @@
+{
+  "description": "A short word from the stoplist does not hit ordinary words that contain it.",
+  "function": "persona.scan",
+  "input": {
+    "path": "methods/small-steps.md",
+    "rules": {
+      "stoplist": [
+        "Ann",
+        "Bo"
+      ]
+    },
+    "text": "---\nname: small-steps\ndescription: \"How I work\"\ntype: note\nsource: own\nstatus: distilled\nupdated: 2026-01-02\nscope: persona\ncategory: methods\nrecipients: [private]\nclass: open\n---\n\nCancel an annual plan with a boat and a banner.\n"
+  },
+  "expected": {
+    "refusals": [],
+    "warnings": [],
+    "signature": "d6e5311fdaf30367b65ac881580a6b499fa6a901c546ad12d5a0117a0def9f11"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Without a class nothing crosses to a recipient.",
+  "function": "persona.scan",
+  "input": {
+    "path": "methods/small-steps.md",
+    "text": "---\nname: small-steps\ndescription: \"How I work\"\ntype: note\nsource: own\nstatus: distilled\nupdated: 2026-01-02\nscope: persona\ncategory: methods\nrecipients: [private, work]\n---\n\nFirst look, then act.\n",
+    "recipient": "work"
+  },
+  "expected": {
+    "refusals": [
+      "no class: without a class nothing crosses"
+    ],
+    "warnings": [],
+    "signature": null
+  }
+}

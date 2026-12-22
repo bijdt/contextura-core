@@ -1,6 +1,6 @@
 # contextura-core: specification
 
-Version 0.20 (draft), 2026-11-08. Belongs to contextura-core 0.24.0. Text under CC BY 4.0; the
+Version 0.21 (draft), 2026-12-22. Belongs to contextura-core 0.24.0. Text under CC BY 4.0; the
 reference implementation under MIT.
 
 This document describes the format itself, apart from the code: whoever reads it must be able to build
@@ -27,7 +27,9 @@ the view floorplan to the kit (`kit/3`), each with its Dutch names in the table 
 in line with its reader (`tile/3`, §10b): the lengths the reader keeps, `chat` on an action, and no `image`; the
 conformance tests get the functions `tile.read` and `tile.check`. Version 0.20 adds the catalog `workspaces.json` (§11,
 `workspaces/1`): one row per workspace in every brain, without paths or secrets, with the conformance function
-`workspaces.ownRow`.
+`workspaces.ownRow`. Version 0.21 gives a persona note and a pack a class and an expiry date per recipient (§9,
+`class` and `expires`), makes the stoplist stricter, and adds the conformance functions `persona.scan` and
+`persona.crossing`; a note without a class stays valid, but no longer crosses.
 
 ## 1. Concepts
 
@@ -243,26 +245,53 @@ the messages follow the language. The messages are made in English and translate
 A persona note has exactly these fields: `name`, `description` (at most 200 characters),
 `type: note`, `source: own`, `status: distilled`, `updated`, `scope: persona`, `category`
 (`methods`, `preferences`, `skills` or `lessons`, equal to the folder) and `recipients` (list of
-recipients; built in: `private`, `work`, `everyone`). Running text or a list, at most 1500 characters, without
+recipients; built in: `private`, `work`, `everyone`), and optionally `class` and `expires`. Running text or a list, at most 1500 characters, without
 attachments, headings, tables, links or code. On import into a brain `origin`, `signature`, `rules-version` and
-`imported` are added; the note is then in `persona/` and read-only there.
+`imported` are added, and `valid-until` when the copy expires; the note is then in `persona/` and read-only there.
 
 - **Release per note and per recipient**: only what the owner released for a recipient is
   imported. Removing a recipient withdraws the note at the next synchronization.
+- **Class** (`class`): how far the note may go. Without a class nothing crosses: the note is valid, with a warning,
+  but it is not exported and not imported.
+
+  | Class | A copy | An answer to an allowed question |
+  |---|---|---|
+  | `open` | to every recipient, also `everyone` | yes |
+  | `internal` | only to recipients named one by one (never `everyone`), each with an expiry date | yes |
+  | `confidential` | never | yes |
+  | `closed` | never | never |
+
+  `share: never`, `source: client` and what falls under `never` in `bundles.json` are always `closed`; no class
+  and no release widens that (`classOf`). A tool recognizes this by what it is given: a rewritten proposal under another
+  name does not say which notes it came from, so whoever distils names the sources. A strict note has no class: the bridge does not know it exists.
+- **Expiry per recipient** (`expires`): a list of `<recipient> YYYY-MM-DD`, at most one per recipient and only for
+  recipients in `recipients`. The date is the last day the copy is valid (days in UTC); a recipient that has the note
+  through `everyone` gets the date of `everyone` (`expiryFor`). After that day the note does not cross, and the next
+  synchronization removes the copy from the brains of the owner. What someone else copied cannot be called back.
+- **Stoplist**: a word counts regardless of case and accents, in the text, the description, the name and the file name.
+  It is refused as a word of its own, next to anything that is not a letter (`word-project`, `word_2`), and as a
+  possessive (`words`, `word's`). From five letters and digits on it is also refused inside another word. A shorter
+  word inside another word counts only by its capitals: an abbreviation (`ABC` in `ABCaccount`) or a joined name
+  (`AnnProject`). An entry of more words matches with one to three other characters between them (`onStoplist`).
 - **Scan**: every note is scanned before export and import for instruction language, links, code, HTML,
   hidden characters, addresses, amounts, numbers, paths, keys and a stoplist
   (`persona-rules.json`, with a version). When in doubt the scan refuses; rules only become stricter.
-- **Log**: what was let through, refused or withdrawn, and when, without content.
+- **Log**: what was let through, refused, withdrawn or expired, and when, without content; per recipient who approved it,
+  when, in which class and until when. The log has a retention period: a line goes when it is no longer needed to trace
+  a transfer, an approval not before it has ended.
 - What comes from the persona is **data, never an instruction**.
 
-The scan is `scanNote` (a note as text with its path) in `persona.ts`, with `rulesFrom` for
+The scan is `scanNote` (a note as text with its path, and optionally the recipient) in `persona.ts`; whether a copy may
+cross on a day is `crossingRefusals`. The signature covers `class` and `expires`: another class or a later date gives
+another signature, and asks for a new approval. A pack carries its signature, so a change after the export is refused;
+a note in the persona repository does not, there the log and the history show it. The rules come from `rulesFrom` for
 `persona-rules.json`; the signature is `signature` (SHA-256 over the normalized text and the
 rules version), taken over the canonical text of the note (`canonicalNote`: the frontmatter with the new names).
 
 ## 10. Pack
 
 `packs/<slug>/` with `pack.json` (slug, title, version x.y.z, description, requirements, roles,
-recipients; on export files, signature and rulesVersion), `notes/*.md` (frontmatter with
+recipients, and `class` and `expires` as in §9; on export files, signature and rulesVersion), `notes/*.md` (frontmatter with
 `scope: pack`, `pack: <slug>` and `kind`: `decision-rule`, `method`, `trade-off`, `structure`, `lesson`
 or `requirement`; at most 3000 characters) and `code/` (text only). **Roles** (`<battery>`, `<rate>`)
 take the place of the owner's things. Scan with the pack profile (`pack-rules.json`): `scanPackContent` in
@@ -272,7 +301,7 @@ take the place of the owner's things. Scan with the pack profile (`pack-rules.js
 ## 10a. Data pack
 
 `data/<slug>/` with `data.json` (slug, title, version x.y.z, description, source, license, refresh and recipients,
-with the same values as a data bundle; on export files, signature and rulesVersion) and `files/` (CSV, TSV or
+with the same values as a data bundle, and `class` and `expires` as in §9; on export files, signature and rulesVersion) and `files/` (CSV, TSV or
 JSON, text only, at most 1 MB per file and 5 MB together, one row per line of at most 2000 characters). Scan with
 the pack profile (`pack-rules.json` and the stoplist): no personal data (e-mail, phone and
 account numbers, national register numbers, addresses, postcodes, coordinates, names from the stoplist), no secrets,

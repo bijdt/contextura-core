@@ -27,6 +27,8 @@ Each case is a file `<group>/<name>.json`:
 | `legacy.normalize` | `kind` (a kind of the table under `json`) and `value` | `value` with the new names and `warnings` |
 | `tile.read` | `tile`: what the command of a project prints | the tile as the reader keeps it, for project `p` at time 0 (`1970-01-01T00:00:00.000Z`) |
 | `tile.check` | `tile` | what the reader would drop, cut short or replace, and the old names; empty when the tile arrives as delivered |
+| `persona.scan` | `path` and `text` of a persona note, optional `rules` (the content of `persona-rules.json`) and `recipient` | `refusals`, `warnings` and the `signature` (`null` with a refusal) |
+| `persona.crossing` | `data` (`class`, `expires`, `recipients`, `share`, `source`), `recipients`, `day` and optional `never` (it falls under `never` in `bundles.json`) | why a copy may not go to these recipients on that day; empty when it may |
 | `workspaces.ownRow` | `catalog`: the text of `workspaces.json` (`null` without the file), `row`: the own row of the workspace | `text` (the catalog with the own row in it), `changed` and `errors` (an invalid catalog stays as it was) |
 
 JSON files at the root (`bundles.json`, `readers.json`, `twin.json`, `brain.json`, `metrics.json`, `workspaces.json`) are text in

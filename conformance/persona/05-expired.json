@@ -1,0 +1,16 @@
+{
+  "description": "After the last day the note no longer crosses to that recipient.",
+  "function": "persona.scan",
+  "input": {
+    "path": "methods/small-steps.md",
+    "text": "---\nname: small-steps\ndescription: \"How I work\"\ntype: note\nsource: own\nstatus: distilled\nupdated: 2026-01-02\nscope: persona\ncategory: methods\nrecipients: [private, work]\nclass: open\nexpires: [work 2026-02-01]\n---\n\nFirst look, then act.\n",
+    "recipient": "work"
+  },
+  "expected": {
+    "refusals": [
+      "expired for work on 2026-02-01"
+    ],
+    "warnings": [],
+    "signature": null
+  }
+}

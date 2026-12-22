@@ -1,0 +1,22 @@
+{
+  "description": "A recipient that has the note through everyone gets the date of everyone.",
+  "function": "persona.crossing",
+  "input": {
+    "data": {
+      "class": "open",
+      "recipients": [
+        "everyone"
+      ],
+      "expires": [
+        "everyone 2027-06-30"
+      ]
+    },
+    "recipients": [
+      "private"
+    ],
+    "day": "2027-07-01"
+  },
+  "expected": [
+    "expired for private on 2027-06-30"
+  ]
+}
