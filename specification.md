@@ -1,6 +1,6 @@
 # contextura-core: specification
 
-Version 0.21 (draft), 2026-12-22. Belongs to contextura-core 0.24.0. Text under CC BY 4.0; the
+Version 0.22 (draft), 2026-12-22. Belongs to contextura-core 0.25.0. Text under CC BY 4.0; the
 reference implementation under MIT.
 
 This document describes the format itself, apart from the code: whoever reads it must be able to build
@@ -29,7 +29,8 @@ conformance tests get the functions `tile.read` and `tile.check`. Version 0.20 a
 `workspaces/1`): one row per workspace in every brain, without paths or secrets, with the conformance function
 `workspaces.ownRow`. Version 0.21 gives a persona note and a pack a class and an expiry date per recipient (§9,
 `class` and `expires`), makes the stoplist stricter, and adds the conformance functions `persona.scan` and
-`persona.crossing`; a note without a class stays valid, but no longer crosses.
+`persona.crossing`; a note without a class stays valid, but no longer crosses. Version 0.22 refuses a stoplist entry of
+more words also when it is stuck to another word (§9), and adds the field `imported-from` to a note (§3, `note/4`).
 
 ## 1. Concepts
 
@@ -131,9 +132,14 @@ quotes. No YAML comment in the fields `name`, `type`, `source`, `status`, `updat
 | `bundles` | no | list of bundles (§6); the first is the main bundle |
 | `share` | no | only `never` |
 | `readers` | no | list of readers (§5); empty is the owner only |
+| `imported-from` | no | list of one or more of `chatgpt`, `claude`, `muse` and `other` (another one): the AI assistants whose memory was read in |
+
+A note with `imported-from` holds what another AI assistant remembered about the owner, as far as the owner approved it.
+It is an ordinary note: `source: own`, and `status: raw` until the facts are in the notes they belong to. The text says
+behind each fact which assistant it comes from and, if known, from when.
 
 Other fields are allowed. "Future" is relative to the date in the earliest time zone (UTC+14).
-Schema: `note.schema.json` (`note/3`). The frontmatter is read with `parseFrontmatter`, a note with
+Schema: `note.schema.json` (`note/4`). The frontmatter is read with `parseFrontmatter`, a note with
 `noteFrom`, all notes with `notesFrom`; the check of a brain is `check` in `brain.ts`.
 
 ## 4. Links, hubs, indexes and attachments
@@ -272,7 +278,9 @@ attachments, headings, tables, links or code. On import into a brain `origin`, `
   It is refused as a word of its own, next to anything that is not a letter (`word-project`, `word_2`), and as a
   possessive (`words`, `word's`). From five letters and digits on it is also refused inside another word. A shorter
   word inside another word counts only by its capitals: an abbreviation (`ABC` in `ABCaccount`) or a joined name
-  (`AnnProject`). An entry of more words matches with one to three other characters between them (`onStoplist`).
+  (`AnnProject`). An entry of more words matches with one to three other characters between them, from five letters and
+  digits on also stuck to another word (`Sample Nameproject`); with a word of three letters or fewer in the entry that
+  counts only when its longest or last word has a capital in the text, since `van proef` is also in `van proeven` (`onStoplist`).
 - **Scan**: every note is scanned before export and import for instruction language, links, code, HTML,
   hidden characters, addresses, amounts, numbers, paths, keys and a stoplist
   (`persona-rules.json`, with a version). When in doubt the scan refuses; rules only become stricter.
@@ -452,8 +460,8 @@ registry but with the workspace that publishes (see `checkDocumentation` and `st
 - Every schema carries its name and version in its `$id`, a fixed web address:
   `https://schema.contextura.io/<name>/<version>.json`. A schema version no longer changes once it is
   published; a change that makes a file that was valid until then invalid is a new version. The schemas of
-  0.20: `note/3`, `twin/3`, `brain/2`, `app/3`, `readers/1`, `bundles/1`, `metrics/1`, `documentation/1`,
-  `projects/1`, `tile/3`, `kit/3`, `kit-data/1` and `workspaces/1` (new in 0.20; 0.16 to 0.18 had `tile/2`, 0.16 and 0.17 `app/2` and `kit/2`, 0.15
+  0.22: `note/4`, `twin/3`, `brain/2`, `app/3`, `readers/1`, `bundles/1`, `metrics/1`, `documentation/1`,
+  `projects/1`, `tile/3`, `kit/3`, `kit-data/1` and `workspaces/1` (0.15 to 0.21 had `note/3`; `workspaces/1` is new in 0.20; 0.16 to 0.18 had `tile/2`, 0.16 and 0.17 `app/2` and `kit/2`, 0.15
   also `tile/1` and `kit/1`).
 - The code (`contextura-core`) follows semver and names the version of this text that it implements.
 

@@ -1,0 +1,23 @@
+{
+  "description": "An entry of more words is refused stuck to another word; with a word of three letters or fewer in it only when its longest or last word has a capital in the text.",
+  "function": "persona.scan",
+  "input": {
+    "path": "methods/small-steps.md",
+    "rules": {
+      "stoplist": [
+        "Sample Name",
+        "De Sample",
+        "To Plan"
+      ]
+    },
+    "text": "---\nname: small-steps\ndescription: \"How I work\"\ntype: note\nsource: own\nstatus: distilled\nupdated: 2026-01-02\nscope: persona\ncategory: methods\nrecipients: [private]\nclass: open\n---\n\nThe sample nameproject and de Sampleproject taught me to planning ahead.\n"
+  },
+  "expected": {
+    "refusals": [
+      "stoplist: 'Sample Name'",
+      "stoplist: 'De Sample'"
+    ],
+    "warnings": [],
+    "signature": null
+  }
+}
