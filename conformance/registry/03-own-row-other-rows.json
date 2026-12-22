@@ -1,0 +1,28 @@
+{
+  "description": "The own row next to the row of another workspace: the other row stays, the rows are sorted by id.",
+  "function": "workspaces.ownRow",
+  "input": {
+    "catalog": "{\n  \"version\": 1,\n  \"workspaces\": [\n    {\n      \"id\": \"laptop\",\n      \"kind\": \"device\",\n      \"owner\": \"person:ann\",\n      \"seen\": \"2026-01-01\"\n    }\n  ]\n}\n",
+    "row": {
+      "id": "household-account",
+      "kind": "organization",
+      "owner": "household:ann-and-bo",
+      "members": [
+        {
+          "party": "person:ann",
+          "role": "member"
+        },
+        {
+          "party": "person:bo",
+          "role": "reader"
+        }
+      ],
+      "seen": "2026-01-05"
+    }
+  },
+  "expected": {
+    "text": "{\n  \"version\": 1,\n  \"workspaces\": [\n    {\n      \"id\": \"household-account\",\n      \"kind\": \"organization\",\n      \"owner\": \"household:ann-and-bo\",\n      \"members\": [\n        {\n          \"party\": \"person:ann\",\n          \"role\": \"member\"\n        },\n        {\n          \"party\": \"person:bo\",\n          \"role\": \"reader\"\n        }\n      ],\n      \"seen\": \"2026-01-05\"\n    },\n    {\n      \"id\": \"laptop\",\n      \"kind\": \"device\",\n      \"owner\": \"person:ann\",\n      \"seen\": \"2026-01-01\"\n    }\n  ]\n}\n",
+    "changed": true,
+    "errors": []
+  }
+}

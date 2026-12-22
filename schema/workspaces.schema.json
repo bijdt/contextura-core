@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.contextura.io/workspaces/1.json",
+  "title": "Catalog of the workspaces of a brain",
+  "description": "workspaces.json at the root of a brain: one row per workspace that works with this brain, each written by that workspace itself (withOwnRow). No paths and no secrets: the fields are fixed. Checked by the lint (checkWorkspaces).",
+  "type": "object",
+  "properties": { "version": { "const": 1 },
+    "workspaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "The id of the workspace (workspace.id in the registry), unique in the catalog" },
+          "kind": { "enum": ["device", "service", "organization"] },
+          "owner": { "type": "string", "pattern": "^(person|household|company):[a-z0-9][a-z0-9-]*$", "description": "The owner as party id" },
+          "members": {
+            "type": "array",
+            "description": "Without members the workspace is own (one account per workspace, with its members in it)",
+            "items": {
+              "type": "object",
+              "properties": {
+                "party": { "type": "string", "pattern": "^(person|household|company):[a-z0-9][a-z0-9-]*$" },
+                "role": { "enum": ["member", "reader"] }
+              },
+              "required": ["party", "role"],
+              "additionalProperties": false
+            }
+          },
+          "seen": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "The day the workspace last wrote its row; it moves on when the row changes or is at least 7 days old" }
+        },
+        "required": ["id", "kind", "owner", "seen"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["version", "workspaces"],
+  "additionalProperties": false
+}

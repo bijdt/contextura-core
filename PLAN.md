@@ -39,6 +39,7 @@ the source.
 | 13 | Audit 2026-12-20 | klaar | `audits/audit-2026-12-20.md`; findings H1 to H8, nothing fixed; PR #16 |
 | 14 | Audit reports out of the site: `docs/audit-*.md` moved to `audits/` | klaar | finding G1 of 2026-12-12 (also C1, D1, E2) |
 | 15 | Shared working-environment layer: a publication scan of what it adds, then synchronise it | open · later | decision of 2026-12-20; nothing internal may land in this public repository |
+| 16 | Specification 0.20 with `tile/3` and `workspaces/1`, copied from the reference implementation | klaar | assignment of 2026-12-22; the merge of its pull request publishes it |
 
 Status: `open`, `bezig`, `klaar`, `geparkeerd`, followed by the priority: `· nu`, `· later` or `· parkeren`.
 

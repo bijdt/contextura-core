@@ -1,0 +1,22 @@
+{
+  "description": "An invalid workspaces.json: a field outside the row (a path), an id twice, an owner that is no party id, a member with an unknown role and seen without a date.",
+  "function": "brain.check",
+  "input": {
+    "files": {
+      "workspaces.json": "{\n  \"version\": 1,\n  \"workspaces\": [\n    {\n      \"id\": \"laptop\",\n      \"kind\": \"device\",\n      \"owner\": \"person:ann\",\n      \"seen\": \"2026-01-01\",\n      \"path\": \"C:/somewhere\"\n    },\n    {\n      \"id\": \"laptop\",\n      \"kind\": \"phone\",\n      \"owner\": \"ann\",\n      \"members\": [\n        {\n          \"party\": \"person:bo\",\n          \"role\": \"owner\"\n        }\n      ],\n      \"seen\": \"yesterday\"\n    }\n  ]\n}\n"
+    }
+  },
+  "expected": {
+    "workspaces.json": {
+      "errors": [
+        "workspace 1: field 'path' not allowed",
+        "workspace 2: id 'laptop' occurs twice",
+        "workspace 2: kind 'phone' is invalid; allowed: device, service, organization",
+        "workspace 2: owner is not a party id (person:, household: or company: with a slug)",
+        "workspace 2, member 1: role 'owner' is invalid; allowed: member, reader",
+        "workspace 2: seen: date YYYY-MM-DD"
+      ],
+      "warnings": []
+    }
+  }
+}

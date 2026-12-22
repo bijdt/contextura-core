@@ -1,0 +1,20 @@
+{
+  "description": "An invalid catalog stays as it was: a workspace never repairs the rows of another.",
+  "function": "workspaces.ownRow",
+  "input": {
+    "catalog": "{\n  \"version\": 1,\n  \"workspaces\": [\n    {\n      \"id\": \"Laptop\",\n      \"kind\": \"device\",\n      \"owner\": \"person:ann\",\n      \"seen\": \"2026-01-01\"\n    }\n  ]\n}\n",
+    "row": {
+      "id": "laptop",
+      "kind": "device",
+      "owner": "person:ann",
+      "seen": "2026-01-01"
+    }
+  },
+  "expected": {
+    "text": "{\n  \"version\": 1,\n  \"workspaces\": [\n    {\n      \"id\": \"Laptop\",\n      \"kind\": \"device\",\n      \"owner\": \"person:ann\",\n      \"seen\": \"2026-01-01\"\n    }\n  ]\n}\n",
+    "changed": false,
+    "errors": [
+      "workspace 1: id is not a valid slug"
+    ]
+  }
+}

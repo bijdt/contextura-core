@@ -1,6 +1,6 @@
 # contextura-core: specification
 
-Version 0.18 (draft), 2026-10-21. Belongs to contextura-core 0.22.0. Text under CC BY 4.0; the
+Version 0.20 (draft), 2026-11-08. Belongs to contextura-core 0.24.0. Text under CC BY 4.0; the
 reference implementation under MIT.
 
 This document describes the format itself, apart from the code: whoever reads it must be able to build
@@ -23,7 +23,11 @@ until 1.0, with a warning; §15 describes the transition and the migration. Vers
 `input` on an action of a list); a file that was valid stays valid. Version 0.17 adds the client folder
 (`client/<client>/`, §2): the knowledge of a client in one place, with the ordinary folders inside. Version 0.18
 makes the score of the twin fairer with few predictions (§7), adds the gallery to the app manifest (`app/3`, §10c) and
-the view floorplan to the kit (`kit/3`), each with its Dutch names in the table (§15).
+the view floorplan to the kit (`kit/3`), each with its Dutch names in the table (§15). Version 0.19 brings the tile schema
+in line with its reader (`tile/3`, §10b): the lengths the reader keeps, `chat` on an action, and no `image`; the
+conformance tests get the functions `tile.read` and `tile.check`. Version 0.20 adds the catalog `workspaces.json` (§11,
+`workspaces/1`): one row per workspace in every brain, without paths or secrets, with the conformance function
+`workspaces.ownRow`.
 
 ## 1. Concepts
 
@@ -284,13 +288,21 @@ without a shell in the folder of the project and prints one tile as JSON on stdo
 color, icon, a summary with state (`good`, `warning`, `action`, `neutral`), blocks (`status`, `numbers`, `bars`,
 `meter`, `progress`, `list`, `grid`, `chips`, `map`, `question`, `text`) and actions. The reader (`readTile`) is
 lenient: unknown fields are dropped, texts and lists are cut short to the `LIMITS`, an invalid block vanishes
-instead of the whole tile. An action goes as `--action <id>` (with `--item` or `--text`, `actionArguments`) to the
+instead of the whole tile. The schema has the same fields and lengths as the reader (`tile/3`): a title of at most
+40 characters, a summary and its `sub` 80, the `text` of a row in a list 160 and its `sub` 80, a chip 40, a label of
+bars 12 and of a grid 24. An action goes as `--action <id>` (with `--item` or `--text`, `actionArguments`) to the
 same command, which answers according to `readResult` (`ok`, `message`, optionally the new `tile`). A block with
 `sensitive` shows its values only after a confirmation. A `list` with `add` may name its button (`button`, at most
 24 characters). An action of a `list` may carry an input field (`input`: `kind` `number`, `time`, `date` or
 `datetime`, a `label`, with `number` also `min`, `max` and `step`, and the current `value`): the app shows the
 field and sends its value as `--text`. The command checks that value itself; an action with an invalid input field
-is dropped, never a button that sets something without a value.
+is dropped, never a button that sets something without a value. An action with `chat` is a chat button: no action
+on the server, but the chat of the app, opened with that text in its input field, for the user to complete and send.
+It carries only `id`, `label` and `chat` (the reader drops `confirm`, `danger` and `input` on it, and a chat button
+without text); `actionsOf` leaves it out, so the app never sends it to the command. Because the reader is silent, a producer checks
+its own output in its tests with `checkTile` (and `checkResult` for the answer to an action): a list of what the
+reader would drop, cut short or replace, and the old names; empty means the tile arrives as delivered. An application may know fields of its own
+(a placeholder, a shared tile, a page); they are not part of this contract and the reader drops them.
 
 ## 10c. App manifest
 
@@ -331,13 +343,30 @@ version 2 a workspace (id, kind `device`, `service` or `organization`, owner as 
 and parties: `person:<slug>`, `household:<slug>` or `company:<slug>`. Between two workspaces the relation is
 **access** (same owner, no members) or **sharing** (everything else); with sharing only what is
 released goes, and `source: client` never (see `relationOf` and `mayShareTo` in `model.ts`;
-`normalizeRegistry` reads version 1 as version 2). The catalog `workspaces.json` follows in a later version. A
+`normalizeRegistry` reads version 1 as version 2). A
 new workspace of one person is `planWorkspace` in `workspace.ts`: the registry (version 1, with a brain and a
 persona, linked with recipient `private`) and per repo the files from the templates, with in the brain a person
 note for the owner (`people/<name as slug>.md`), linked with every hub and back; an extra brain is `planBrain`,
 the check `checkRegistry`. A brain can have **tracks** (one session per subject): per track a list of hubs, or an
 object with `description`, `hubs`, `todo` (the lists of the to-dos of that track) and `rest` (this track gets what
 belongs to no other); `tracksOf` in `model.ts` reads both shapes.
+
+### Catalog of the workspaces
+
+Every brain may have `workspaces.json` at its root (`workspaces.schema.json`): `{ "version": 1, "workspaces": [...] }`,
+one row per workspace that works with this brain. A row has exactly these fields: `id` (the id of the workspace, a
+slug, once in the catalog), `kind` (`device`, `service` or `organization`), `owner` (a party id), optionally
+`members` (a list of `{ party, role }` with a party id and `member` or `reader`; without members the workspace is own)
+and `seen` (`YYYY-MM-DD`, the day the workspace last wrote its row). Any other field is an error: a row **must not**
+hold a path, an installation, an address or a secret. The catalog is the same for whoever reads the brain, so the
+relation between two workspaces (`relationOf`) can be derived from it.
+
+Each workspace writes **only its own row** and never changes the row of another (`withOwnRow` in `brain.ts`: the own
+row in, the other rows as they are, sorted by id). An invalid catalog stays as it was: the workspace reports it and
+writes nothing. `seen` moves on only when the row changes or is at least 7 days old (`SEEN_REFRESH_DAYS`), so a brain
+does not change every day. The row follows from the block `workspace` of a registry of version 2 (`workspaceRow`); a
+registry of version 1 has no workspace id yet and writes no row. The lint checks the file (`checkWorkspaces`); its
+Dutch name `werkplekken.json` is read with a warning, like every old name (§15).
 
 ### Kit
 
@@ -394,9 +423,9 @@ registry but with the workspace that publishes (see `checkDocumentation` and `st
 - Every schema carries its name and version in its `$id`, a fixed web address:
   `https://schema.contextura.io/<name>/<version>.json`. A schema version no longer changes once it is
   published; a change that makes a file that was valid until then invalid is a new version. The schemas of
-  0.18: `note/3`, `twin/3`, `brain/2`, `app/3`, `readers/1`, `bundles/1`, `metrics/1`, `documentation/1`,
-  `projects/1`, `tile/2`, `kit/3` and `kit-data/1` (0.16 and 0.17 had `app/2` and `kit/2`, 0.15 also `tile/1` and
-  `kit/1`).
+  0.20: `note/3`, `twin/3`, `brain/2`, `app/3`, `readers/1`, `bundles/1`, `metrics/1`, `documentation/1`,
+  `projects/1`, `tile/3`, `kit/3`, `kit-data/1` and `workspaces/1` (new in 0.20; 0.16 to 0.18 had `tile/2`, 0.16 and 0.17 `app/2` and `kit/2`, 0.15
+  also `tile/1` and `kit/1`).
 - The code (`contextura-core`) follows semver and names the version of this text that it implements.
 
 ## 15. Migration from 0.14
@@ -508,5 +537,4 @@ Dutch. The conformance cases expect English messages; a few use `language: nl` t
 
 ## 16. Not yet in this version
 
-The schema for `apps/<app-id>.yaml` of an ordinary app (the app delivers that itself) and the catalog
-`workspaces.json` (the workspaces of a party and who is a member of them).
+The schema for `apps/<app-id>.yaml` of an ordinary app (the app delivers that itself).

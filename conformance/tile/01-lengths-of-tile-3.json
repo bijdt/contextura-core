@@ -1,0 +1,119 @@
+{
+  "description": "A tile with every text at the length of tile/3 (the lengths of the reader): the reader takes it over as delivered, checkTile reports nothing.",
+  "function": "tile.check",
+  "input": {
+    "tile": {
+      "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "color": "green",
+      "icon": "leaf",
+      "summary": {
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "sub": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "state": "good"
+      },
+      "blocks": [
+        {
+          "kind": "bars",
+          "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "values": [
+            1,
+            2
+          ],
+          "labels": [
+            "xxxxxxxxxxxx",
+            "b"
+          ],
+          "legend": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "kind": "list",
+          "items": [
+            {
+              "id": "a",
+              "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "sub": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "value": "xxxxxxxxxxxxxxxxxxxxxxxx"
+            }
+          ],
+          "add": "new",
+          "button": "xxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+          "kind": "grid",
+          "cells": [
+            {
+              "label": "xxxxxxxxxxxxxxxxxxxxxxxx",
+              "color": "teal"
+            }
+          ]
+        },
+        {
+          "kind": "chips",
+          "items": [
+            "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          ]
+        },
+        {
+          "kind": "map",
+          "viewBox": [
+            0,
+            0,
+            10,
+            10
+          ],
+          "shapes": [
+            {
+              "shape": "polygon",
+              "role": "bed",
+              "id": "b1",
+              "label": "xxxxxxxxxxxx",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ],
+          "labels": [
+            {
+              "x": 1,
+              "y": 1,
+              "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            }
+          ],
+          "weeks": [
+            {
+              "label": "xxxxxxxxxxxxxxxxxxxx",
+              "cells": {
+                "b1": {
+                  "color": "green"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "actions": [
+        {
+          "id": "go",
+          "label": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "confirm": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ]
+    }
+  },
+  "expected": []
+}

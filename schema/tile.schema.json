@@ -1,42 +1,30 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schema.contextura.io/tile/2.json",
+  "$id": "https://schema.contextura.io/tile/3.json",
   "title": "Contextura tile: what the command of a project prints on stdout",
-  "description": "The reader (readTile in tile.ts) is lenient: unknown fields are dropped, texts and lists that are too long are shortened, an invalid block disappears. This schema describes what a tile should deliver. tile/2 adds button (the label of the add button) and an input field on an action of a list.",
+  "description": "The reader (readTile in tile.ts) is lenient: unknown fields are dropped, texts and lists that are too long are shortened, an invalid block disappears. This schema describes what a tile should deliver; checkTile says what the reader would drop or cut short. tile/3 takes over the lengths of the reader (the title 40, the summary 80, a sub of a row 80, a chip 40, the labels of bars 12 and of a grid 24), drops image (the reader never kept it) and adds chat on an action: a chat button without an action on the server.",
   "type": "object",
   "required": ["title", "summary"],
   "properties": {
-    "title": { "type": "string", "maxLength": 80 },
-    "color": {
-      "enum": ["amber", "teal", "green", "indigo", "blue", "rose", "fuchsia", "orange", "purple", "gray"]
-    },
+    "title": { "type": "string", "maxLength": 40 },
+    "color": { "$ref": "#/$defs/color" },
     "icon": {
       "enum": ["bolt", "house", "leaf", "chart", "document", "bike", "label", "star", "square"]
     },
-    "link": { "type": "string" },
-    "image": { "type": "string" },
+    "link": { "type": "string", "maxLength": 300, "pattern": "^https://\\S+$" },
     "summary": {
       "type": "object",
       "required": ["text"],
       "properties": {
-        "text": { "type": "string", "maxLength": 300 },
-        "sub": { "type": "string", "maxLength": 300 },
-        "state": { "enum": ["good", "warning", "action", "neutral"] }
+        "text": { "type": "string", "maxLength": 80 },
+        "sub": { "type": "string", "maxLength": 80 },
+        "state": { "$ref": "#/$defs/state" }
       }
     },
     "actions": {
       "type": "array",
       "maxItems": 8,
-      "items": {
-        "type": "object",
-        "required": ["id", "label"],
-        "properties": {
-          "id": { "type": "string", "maxLength": 80 },
-          "label": { "type": "string", "maxLength": 80 },
-          "confirm": { "type": "string", "maxLength": 300 },
-          "danger": { "type": "boolean" }
-        }
-      }
+      "items": { "$ref": "#/$defs/action" }
     },
     "blocks": {
       "type": "array",
@@ -48,9 +36,9 @@
             "required": ["kind", "state"],
             "properties": {
               "kind": { "const": "status" },
-              "title": { "type": "string", "maxLength": 80 },
+              "title": { "$ref": "#/$defs/blockTitle" },
               "sensitive": { "type": "boolean" },
-              "state": { "enum": ["good", "warning", "action", "neutral"] },
+              "state": { "$ref": "#/$defs/state" },
               "text": { "type": "string", "maxLength": 300 }
             }
           },
@@ -59,11 +47,11 @@
             "required": ["kind", "items"],
             "properties": {
               "kind": { "const": "numbers" },
-              "title": { "type": "string", "maxLength": 80 },
+              "title": { "$ref": "#/$defs/blockTitle" },
               "sensitive": { "type": "boolean" },
               "items": {
                 "type": "array",
-                "maxItems": 30,
+                "maxItems": 4,
                 "items": {
                   "type": "object",
                   "required": ["label", "value"],
@@ -80,7 +68,7 @@
             "required": ["kind", "values"],
             "properties": {
               "kind": { "const": "bars" },
-              "title": { "type": "string", "maxLength": 80 },
+              "title": { "$ref": "#/$defs/blockTitle" },
               "sensitive": { "type": "boolean" },
               "values": {
                 "type": "array",
@@ -89,14 +77,15 @@
               },
               "labels": {
                 "type": "array",
-                "items": { "type": "string" }
+                "maxItems": 8,
+                "items": { "type": "string", "maxLength": 12 }
               },
-              "now": { "type": "number" },
+              "now": { "type": "integer", "minimum": 0 },
               "accent": {
                 "type": "array",
-                "items": { "type": "number" }
+                "items": { "type": "integer", "minimum": 0 }
               },
-              "legend": { "type": "string", "maxLength": 300 }
+              "legend": { "type": "string", "maxLength": 80 }
             }
           },
           {
@@ -104,10 +93,10 @@
             "required": ["kind", "value", "max"],
             "properties": {
               "kind": { "const": "meter" },
-              "title": { "type": "string", "maxLength": 80 },
+              "title": { "$ref": "#/$defs/blockTitle" },
               "sensitive": { "type": "boolean" },
-              "value": { "type": "number" },
-              "max": { "type": "number" },
+              "value": { "type": "number", "minimum": 0 },
+              "max": { "type": "number", "exclusiveMinimum": 0 },
               "text": { "type": "string", "maxLength": 300 }
             }
           },
@@ -116,10 +105,10 @@
             "required": ["kind", "value", "max"],
             "properties": {
               "kind": { "const": "progress" },
-              "title": { "type": "string", "maxLength": 80 },
+              "title": { "$ref": "#/$defs/blockTitle" },
               "sensitive": { "type": "boolean" },
-              "value": { "type": "number" },
-              "max": { "type": "number" },
+              "value": { "type": "number", "minimum": 0 },
+              "max": { "type": "number", "exclusiveMinimum": 0 },
               "text": { "type": "string", "maxLength": 300 }
             }
           },
@@ -128,7 +117,7 @@
             "required": ["kind", "items"],
             "properties": {
               "kind": { "const": "list" },
-              "title": { "type": "string", "maxLength": 80 },
+              "title": { "$ref": "#/$defs/blockTitle" },
               "sensitive": { "type": "boolean" },
               "items": {
                 "type": "array",
@@ -137,18 +126,18 @@
                   "type": "object",
                   "required": ["text"],
                   "properties": {
-                    "id": { "type": "string", "maxLength": 80 },
-                    "text": { "type": "string", "maxLength": 300 },
-                    "sub": { "type": "string", "maxLength": 300 },
-                    "value": { "type": "string", "maxLength": 80 },
+                    "id": { "$ref": "#/$defs/id" },
+                    "text": { "type": "string", "maxLength": 160 },
+                    "sub": { "type": "string", "maxLength": 80 },
+                    "value": { "type": "string", "maxLength": 24 },
                     "bar": { "type": "number", "minimum": 0, "maximum": 1 },
                     "emphasis": { "type": "boolean" },
                     "done": { "type": "boolean" }
                   }
                 }
               },
-              "check": { "type": "string", "maxLength": 80 },
-              "add": { "type": "string", "maxLength": 80 },
+              "check": { "$ref": "#/$defs/id" },
+              "add": { "$ref": "#/$defs/id" },
               "button": { "type": "string", "maxLength": 24 },
               "actions": {
                 "type": "array",
@@ -157,13 +146,13 @@
                   "type": "object",
                   "required": ["id", "label"],
                   "properties": {
-                    "id": { "type": "string", "maxLength": 80 },
+                    "id": { "$ref": "#/$defs/id" },
                     "label": { "type": "string", "maxLength": 80 },
                     "confirm": { "type": "string", "maxLength": 300 },
                     "danger": { "type": "boolean" },
                     "input": {
                       "type": "object",
-                      "description": "An input field with the button; the button sends the value as text. min, max and step only with number.",
+                      "description": "An input field with the button; the button sends the value as text. min, max and step only with number. Not together with chat.",
                       "required": ["kind", "label"],
                       "properties": {
                         "kind": { "enum": ["number", "time", "date", "datetime"] },
@@ -173,7 +162,8 @@
                         "step": { "type": "number", "exclusiveMinimum": 0 },
                         "value": { "type": "string", "maxLength": 24 }
                       }
-                    }
+                    },
+                    "chat": { "$ref": "#/$defs/chat" }
                   }
                 }
               }
@@ -184,33 +174,17 @@
             "required": ["kind", "cells"],
             "properties": {
               "kind": { "const": "grid" },
-              "title": { "type": "string", "maxLength": 80 },
+              "title": { "$ref": "#/$defs/blockTitle" },
               "sensitive": { "type": "boolean" },
               "cells": {
                 "type": "array",
-                "items": {
-                  "type": "object",
-                  "required": ["label", "color"],
-                  "properties": {
-                    "label": { "type": "string", "maxLength": 80 },
-                    "color": {
-                      "enum": ["amber", "teal", "green", "indigo", "blue", "rose", "fuchsia", "orange", "purple", "gray"]
-                    }
-                  }
-                }
+                "maxItems": 30,
+                "items": { "$ref": "#/$defs/cell" }
               },
               "legend": {
                 "type": "array",
-                "items": {
-                  "type": "object",
-                  "required": ["label", "color"],
-                  "properties": {
-                    "label": { "type": "string", "maxLength": 80 },
-                    "color": {
-                      "enum": ["amber", "teal", "green", "indigo", "blue", "rose", "fuchsia", "orange", "purple", "gray"]
-                    }
-                  }
-                }
+                "maxItems": 8,
+                "items": { "$ref": "#/$defs/cell" }
               }
             }
           },
@@ -219,12 +193,12 @@
             "required": ["kind", "items"],
             "properties": {
               "kind": { "const": "chips" },
-              "title": { "type": "string", "maxLength": 80 },
+              "title": { "$ref": "#/$defs/blockTitle" },
               "sensitive": { "type": "boolean" },
               "items": {
                 "type": "array",
                 "maxItems": 30,
-                "items": { "type": "string", "maxLength": 80 }
+                "items": { "type": "string", "maxLength": 40 }
               }
             }
           },
@@ -233,7 +207,7 @@
             "required": ["kind", "viewBox", "shapes"],
             "properties": {
               "kind": { "const": "map" },
-              "title": { "type": "string", "maxLength": 80 },
+              "title": { "$ref": "#/$defs/blockTitle" },
               "sensitive": { "type": "boolean" },
               "viewBox": {
                 "type": "array",
@@ -255,25 +229,13 @@
                     "points": {
                       "type": "array",
                       "maxItems": 200,
-                      "items": {
-                        "type": "array",
-                        "prefixItems": [{ "type": "number" }, { "type": "number" }],
-                        "minItems": 2,
-                        "maxItems": 2
-                      }
+                      "items": { "$ref": "#/$defs/point" }
                     },
-                    "center": {
-                      "type": "array",
-                      "prefixItems": [{ "type": "number" }, { "type": "number" }],
-                      "minItems": 2,
-                      "maxItems": 2
-                    },
-                    "radius": { "type": "number" },
-                    "id": { "type": "string", "maxLength": 80 },
-                    "label": { "type": "string", "maxLength": 80 },
-                    "color": {
-                      "enum": ["amber", "teal", "green", "indigo", "blue", "rose", "fuchsia", "orange", "purple", "gray"]
-                    },
+                    "center": { "$ref": "#/$defs/point" },
+                    "radius": { "type": "number", "exclusiveMinimum": 0 },
+                    "id": { "$ref": "#/$defs/id" },
+                    "label": { "type": "string", "maxLength": 12 },
+                    "color": { "$ref": "#/$defs/color" },
                     "text": { "type": "string", "maxLength": 300 }
                   }
                 }
@@ -287,9 +249,9 @@
                   "properties": {
                     "x": { "type": "number" },
                     "y": { "type": "number" },
-                    "text": { "type": "string", "maxLength": 80 },
+                    "text": { "type": "string", "maxLength": 30 },
                     "small": { "type": "boolean" },
-                    "max": { "type": "number" }
+                    "max": { "type": "number", "exclusiveMinimum": 0 }
                   }
                 }
               },
@@ -300,15 +262,13 @@
                   "type": "object",
                   "required": ["label", "cells"],
                   "properties": {
-                    "label": { "type": "string", "maxLength": 80 },
+                    "label": { "type": "string", "maxLength": 20 },
                     "cells": {
                       "type": "object",
                       "additionalProperties": {
                         "type": "object",
                         "properties": {
-                          "color": {
-                            "enum": ["amber", "teal", "green", "indigo", "blue", "rose", "fuchsia", "orange", "purple", "gray"]
-                          },
+                          "color": { "$ref": "#/$defs/color" },
                           "text": { "type": "string", "maxLength": 300 }
                         }
                       }
@@ -316,21 +276,20 @@
                   }
                 }
               },
-              "now": { "type": "number" },
+              "now": { "type": "integer", "minimum": 0 },
               "legend": {
                 "type": "array",
+                "maxItems": 12,
                 "items": {
                   "type": "object",
                   "required": ["label", "color"],
                   "properties": {
                     "label": { "type": "string", "maxLength": 80 },
-                    "color": {
-                      "enum": ["amber", "teal", "green", "indigo", "blue", "rose", "fuchsia", "orange", "purple", "gray"]
-                    }
+                    "color": { "$ref": "#/$defs/color" }
                   }
                 }
               },
-              "north": { "type": "number" }
+              "north": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 }
             }
           },
           {
@@ -338,23 +297,15 @@
             "required": ["kind", "text", "actions"],
             "properties": {
               "kind": { "const": "question" },
-              "title": { "type": "string", "maxLength": 80 },
+              "title": { "$ref": "#/$defs/blockTitle" },
               "sensitive": { "type": "boolean" },
               "text": { "type": "string", "maxLength": 300 },
               "proposal": { "type": "string", "maxLength": 300 },
               "actions": {
                 "type": "array",
+                "minItems": 1,
                 "maxItems": 8,
-                "items": {
-                  "type": "object",
-                  "required": ["id", "label"],
-                  "properties": {
-                    "id": { "type": "string", "maxLength": 80 },
-                    "label": { "type": "string", "maxLength": 80 },
-                    "confirm": { "type": "string", "maxLength": 300 },
-                    "danger": { "type": "boolean" }
-                  }
-                }
+                "items": { "$ref": "#/$defs/action" }
               }
             }
           },
@@ -363,12 +314,50 @@
             "required": ["kind", "text"],
             "properties": {
               "kind": { "const": "text" },
-              "title": { "type": "string", "maxLength": 80 },
+              "title": { "$ref": "#/$defs/blockTitle" },
               "sensitive": { "type": "boolean" },
               "text": { "type": "string", "maxLength": 300 }
             }
           }
         ]
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[\\w.-]{1,64}$" },
+    "color": {
+      "enum": ["amber", "teal", "green", "indigo", "blue", "rose", "fuchsia", "orange", "purple", "gray"]
+    },
+    "state": { "enum": ["good", "warning", "action", "neutral"] },
+    "blockTitle": { "type": "string", "maxLength": 80 },
+    "point": {
+      "type": "array",
+      "prefixItems": [{ "type": "number" }, { "type": "number" }],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "cell": {
+      "type": "object",
+      "required": ["label", "color"],
+      "properties": {
+        "label": { "type": "string", "maxLength": 24 },
+        "color": { "$ref": "#/$defs/color" }
+      }
+    },
+    "chat": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "A chat button: no action on the server. The app opens its chat with this text in the input field; the user completes it and sends it. Not together with confirm, danger or input: the reader keeps only id, label and chat."
+    },
+    "action": {
+      "type": "object",
+      "required": ["id", "label"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "type": "string", "maxLength": 80 },
+        "confirm": { "type": "string", "maxLength": 300 },
+        "danger": { "type": "boolean" },
+        "chat": { "$ref": "#/$defs/chat" }
       }
     }
   }
