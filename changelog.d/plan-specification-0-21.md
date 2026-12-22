@@ -1,0 +1,1 @@
+- `PLAN.md` records specification 0.20 and 0.21 as published, and the build that is live on 2026-12-22.
