@@ -1,0 +1,396 @@
+{
+  "description": "App with code: the rights are closed. An unknown right or source makes the app invalid, a lock or an alarm never goes in write, and every operation has its own domain and limits.",
+  "function": "studio.check",
+  "input": {
+    "apps": {
+      "unknown right": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "rights": {
+          "internet": true
+        }
+      },
+      "file of the brain": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "rights": {
+          "sources": {
+            "x": {
+              "kind": "brain",
+              "path": "money.yaml"
+            }
+          }
+        }
+      },
+      "notes without type, tag or folder": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "rights": {
+          "sources": {
+            "x": {
+              "kind": "notes"
+            }
+          }
+        }
+      },
+      "eight fields": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "rights": {
+          "sources": {
+            "x": {
+              "kind": "notes",
+              "tag": "book",
+              "fields": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g",
+                "h"
+              ]
+            }
+          }
+        }
+      },
+      "calendar without search": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "rights": {
+          "sources": {
+            "x": {
+              "kind": "connection",
+              "service": "calendar"
+            }
+          }
+        }
+      },
+      "calendar with write": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "rights": {
+          "sources": {
+            "x": {
+              "kind": "connection",
+              "service": "calendar",
+              "search": [
+                "club"
+              ],
+              "write": [
+                {
+                  "entity": "light.a",
+                  "operation": "on-off",
+                  "label": "A"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "home assistant without entities or write": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "rights": {
+          "sources": {
+            "x": {
+              "kind": "connection",
+              "service": "home-assistant"
+            }
+          }
+        }
+      },
+      "six sources": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "rights": {
+          "sources": {
+            "a": {
+              "kind": "notes",
+              "tag": "book"
+            },
+            "b": {
+              "kind": "notes",
+              "tag": "book"
+            },
+            "c": {
+              "kind": "notes",
+              "tag": "book"
+            },
+            "d": {
+              "kind": "notes",
+              "tag": "book"
+            },
+            "e": {
+              "kind": "notes",
+              "tag": "book"
+            },
+            "f": {
+              "kind": "notes",
+              "tag": "book"
+            }
+          }
+        }
+      },
+      "source name with a capital": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "rights": {
+          "sources": {
+            "Books": {
+              "kind": "notes",
+              "tag": "book"
+            }
+          }
+        }
+      },
+      "lock": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "rights": {
+          "sources": {
+            "x": {
+              "kind": "connection",
+              "service": "home-assistant",
+              "write": [
+                {
+                  "entity": "lock.front_door",
+                  "operation": "on-off",
+                  "label": "X"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "alarm": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "rights": {
+          "sources": {
+            "x": {
+              "kind": "connection",
+              "service": "home-assistant",
+              "write": [
+                {
+                  "entity": "alarm_control_panel.home",
+                  "operation": "on-off",
+                  "label": "X"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "operation of another domain": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "rights": {
+          "sources": {
+            "x": {
+              "kind": "connection",
+              "service": "home-assistant",
+              "write": [
+                {
+                  "entity": "light.a",
+                  "operation": "start",
+                  "label": "X"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "temperature without limits": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "rights": {
+          "sources": {
+            "x": {
+              "kind": "connection",
+              "service": "home-assistant",
+              "write": [
+                {
+                  "entity": "climate.a",
+                  "operation": "temperature",
+                  "label": "X"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "temperature too high": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "rights": {
+          "sources": {
+            "x": {
+              "kind": "connection",
+              "service": "home-assistant",
+              "write": [
+                {
+                  "entity": "climate.a",
+                  "operation": "temperature",
+                  "label": "X",
+                  "min": 17,
+                  "max": 35
+                }
+              ]
+            }
+          }
+        }
+      },
+      "temperature not in halves": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "rights": {
+          "sources": {
+            "x": {
+              "kind": "connection",
+              "service": "home-assistant",
+              "write": [
+                {
+                  "entity": "climate.a",
+                  "operation": "temperature",
+                  "label": "X",
+                  "min": 17.2,
+                  "max": 20
+                }
+              ]
+            }
+          }
+        }
+      },
+      "min above max": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "rights": {
+          "sources": {
+            "x": {
+              "kind": "connection",
+              "service": "home-assistant",
+              "write": [
+                {
+                  "entity": "climate.a",
+                  "operation": "temperature",
+                  "label": "X",
+                  "min": 21,
+                  "max": 17
+                }
+              ]
+            }
+          }
+        }
+      },
+      "limits on a lamp": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "rights": {
+          "sources": {
+            "x": {
+              "kind": "connection",
+              "service": "home-assistant",
+              "write": [
+                {
+                  "entity": "light.a",
+                  "operation": "on-off",
+                  "label": "X",
+                  "min": 1,
+                  "max": 2
+                }
+              ]
+            }
+          }
+        }
+      },
+      "step on a temperature": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "rights": {
+          "sources": {
+            "x": {
+              "kind": "connection",
+              "service": "home-assistant",
+              "write": [
+                {
+                  "entity": "climate.a",
+                  "operation": "temperature",
+                  "label": "X",
+                  "min": 17,
+                  "max": 21,
+                  "step": 1
+                }
+              ]
+            }
+          }
+        }
+      },
+      "same operation twice": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "rights": {
+          "sources": {
+            "x": {
+              "kind": "connection",
+              "service": "home-assistant",
+              "write": [
+                {
+                  "entity": "light.a",
+                  "operation": "on-off",
+                  "label": "A"
+                },
+                {
+                  "entity": "light.a",
+                  "operation": "on-off",
+                  "label": "B"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "expected": {
+    "unknown right": false,
+    "file of the brain": false,
+    "notes without type, tag or folder": false,
+    "eight fields": false,
+    "calendar without search": false,
+    "calendar with write": false,
+    "home assistant without entities or write": false,
+    "six sources": false,
+    "source name with a capital": false,
+    "lock": false,
+    "alarm": false,
+    "operation of another domain": false,
+    "temperature without limits": false,
+    "temperature too high": false,
+    "temperature not in halves": false,
+    "min above max": false,
+    "limits on a lamp": false,
+    "step on a temperature": false,
+    "same operation twice": false
+  }
+}
