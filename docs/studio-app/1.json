@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.contextura.io/studio-app/1.json",
+  "title": "Contextura app with code (studio): apps/<id>/app.yaml",
+  "description": "An app with code: apps/<id>/app.yaml (this schema) next to app.js (the code) and data.yaml (its own data). The rights are closed by default: what is not in rights, the app may not do, and an unknown right makes the app invalid. The approval of the user is not in the format: the application keeps it, outside the brain. Not in this schema: min lies below max, and an entity is in write once per operation.",
+  "type": "object",
+  "properties": {
+    "studio": { "const": 1 },
+    "title": { "type": "string", "pattern": "^(?=.*\\S)[^\\p{Cc}\\p{Cf}]{1,40}$" },
+    "color": {
+      "default": "indigo",
+      "type": "string",
+      "enum": ["amber", "teal", "green", "indigo", "blue", "rose", "fuchsia", "orange", "purple", "gray"]
+    },
+    "icon": {
+      "description": "The name of a drawing of the application, such as book or tree. An unknown name never makes the app invalid: the application shows its default drawing."
+    },
+    "group": {
+      "description": "The group of the app in the overview of the application: home, family, money, leisure or contextura. An unknown name never makes the app invalid: it counts as contextura.",
+      "default": "contextura"
+    },
+    "components": { "description": "The version of the building blocks the code uses.", "const": 1 },
+    "made-by": { "default": "ai", "type": "string", "enum": ["ai", "hand"] },
+    "rights": {
+      "default": { "data": false, "inbox": false, "sources": {} },
+      "type": "object",
+      "properties": {
+        "data": { "description": "Read and keep its own data (data.yaml).", "default": false, "type": "boolean" },
+        "inbox": { "description": "Put a short note in the inbox, after a yes of the user per note.", "default": false, "type": "boolean" },
+        "sources": {
+          "description": "What the app reads, by a name of its own.",
+          "default": {},
+          "type": "object",
+          "maxProperties": 5,
+          "propertyNames": { "pattern": "^[a-z][a-z0-9_]{0,29}$" },
+          "additionalProperties": {
+            "oneOf": [
+              { "$ref": "#/$defs/notes" },
+              { "$ref": "#/$defs/calendar" },
+              { "$ref": "#/$defs/home-assistant" }
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": ["studio", "title", "components"],
+  "additionalProperties": false,
+  "$defs": {
+    "entity": { "type": "string", "maxLength": 50, "pattern": "^[a-z_]+\\.[a-z0-9_]+$" },
+    "notes": {
+      "description": "Notes with a type, a tag or in a folder: always the title, plus the fields of the frontmatter in fields. Never the text.",
+      "type": "object",
+      "properties": {
+        "kind": { "const": "notes" },
+        "type": { "type": "string", "pattern": "^[\\p{L}\\p{N}_-]{1,40}$" },
+        "tag": { "type": "string", "pattern": "^[\\p{L}\\p{N}_-]{1,40}$" },
+        "folder": { "type": "string", "pattern": "^[\\w-]+(\\/[\\w-]+)*$" },
+        "fields": {
+          "default": [],
+          "type": "array",
+          "maxItems": 7,
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,29}$" }
+        }
+      },
+      "required": ["kind"],
+      "anyOf": [{ "required": ["type"] }, { "required": ["tag"] }, { "required": ["folder"] }],
+      "additionalProperties": false
+    },
+    "calendar": {
+      "description": "Appointments with one of the search words in the title, days ahead.",
+      "type": "object",
+      "properties": {
+        "kind": { "const": "connection" },
+        "service": { "const": "calendar" },
+        "search": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": { "type": "string", "pattern": "^\\s*\\S.{0,58}\\S\\s*$" }
+        },
+        "days": { "type": "integer", "minimum": 1, "maximum": 62 }
+      },
+      "required": ["kind", "service", "search"],
+      "additionalProperties": false
+    },
+    "home-assistant": {
+      "description": "Read the entities in entities; control only what is in write.",
+      "type": "object",
+      "properties": {
+        "kind": { "const": "connection" },
+        "service": { "const": "home-assistant" },
+        "entities": { "type": "array", "minItems": 1, "maxItems": 10, "items": { "$ref": "#/$defs/entity" } },
+        "write": { "type": "array", "minItems": 1, "maxItems": 10, "items": { "$ref": "#/$defs/write" } }
+      },
+      "required": ["kind", "service"],
+      "anyOf": [{ "required": ["entities"] }, { "required": ["write"] }],
+      "additionalProperties": false
+    },
+    "write": {
+      "description": "One entity with one operation. A lock, an alarm, a gate and a door never: an application also refuses a cover that is a garage door, a gate or a door.",
+      "type": "object",
+      "properties": {
+        "entity": { "$ref": "#/$defs/entity" },
+        "operation": {
+          "type": "string",
+          "enum": ["on-off", "activate", "start", "open-close", "position", "temperature", "number", "datetime"]
+        },
+        "label": { "type": "string", "pattern": "^(?=.*\\S)[^\\p{Cc}\\p{Cf}]{1,40}$" },
+        "min": { "type": "number", "minimum": -1000000000, "maximum": 1000000000 },
+        "max": { "type": "number", "minimum": -1000000000, "maximum": 1000000000 },
+        "step": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000000000 }
+      },
+      "required": ["entity", "operation", "label"],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "properties": { "operation": { "const": "on-off" } }, "required": ["operation"] },
+          "then": { "properties": { "entity": { "pattern": "^(light|switch|input_boolean)\\." } } }
+        },
+        {
+          "if": { "properties": { "operation": { "const": "activate" } }, "required": ["operation"] },
+          "then": { "properties": { "entity": { "pattern": "^scene\\." } } }
+        },
+        {
+          "if": { "properties": { "operation": { "const": "start" } }, "required": ["operation"] },
+          "then": { "properties": { "entity": { "pattern": "^script\\." } } }
+        },
+        {
+          "if": { "properties": { "operation": { "enum": ["open-close", "position"] } }, "required": ["operation"] },
+          "then": { "properties": { "entity": { "pattern": "^cover\\." } } }
+        },
+        {
+          "if": { "properties": { "operation": { "const": "temperature" } }, "required": ["operation"] },
+          "then": {
+            "properties": {
+              "entity": { "pattern": "^climate\\." },
+              "min": { "minimum": 10, "maximum": 25, "multipleOf": 0.5 },
+              "max": { "minimum": 10, "maximum": 25, "multipleOf": 0.5 }
+            },
+            "required": ["min", "max"]
+          }
+        },
+        {
+          "if": { "properties": { "operation": { "const": "number" } }, "required": ["operation"] },
+          "then": { "properties": { "entity": { "pattern": "^input_number\\." } } },
+          "else": { "properties": { "step": false } }
+        },
+        {
+          "if": { "properties": { "operation": { "const": "datetime" } }, "required": ["operation"] },
+          "then": { "properties": { "entity": { "pattern": "^input_datetime\\." } } }
+        },
+        {
+          "if": { "properties": { "operation": { "enum": ["temperature", "number"] } }, "required": ["operation"] },
+          "else": { "properties": { "min": false, "max": false } }
+        }
+      ]
+    }
+  }
+}

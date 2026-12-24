@@ -1,0 +1,71 @@
+{
+  "description": "App with code: a missing or unknown field, another version, and a title that is empty, too long or has a control character.",
+  "function": "studio.check",
+  "input": {
+    "apps": {
+      "no studio": {
+        "title": "Reading club",
+        "components": 1
+      },
+      "other version": {
+        "studio": 2,
+        "title": "Reading club",
+        "components": 1
+      },
+      "other building blocks": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 2
+      },
+      "no title": {
+        "studio": 1,
+        "components": 1
+      },
+      "blank title": {
+        "studio": 1,
+        "title": "  ",
+        "components": 1
+      },
+      "title of 41 characters": {
+        "studio": 1,
+        "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "components": 1
+      },
+      "title with a line break": {
+        "studio": 1,
+        "title": "a\nb",
+        "components": 1
+      },
+      "unknown color": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "color": "pink"
+      },
+      "unknown field": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "approved": true
+      },
+      "never shared": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "share": "never"
+      }
+    }
+  },
+  "expected": {
+    "no studio": false,
+    "other version": false,
+    "other building blocks": false,
+    "no title": false,
+    "blank title": false,
+    "title of 41 characters": false,
+    "title with a line break": false,
+    "unknown color": false,
+    "unknown field": false,
+    "never shared": false
+  }
+}

@@ -30,6 +30,7 @@ Each case is a file `<group>/<name>.json`:
 | `persona.scan` | `path` and `text` of a persona note, optional `rules` (the content of `persona-rules.json`) and `recipient` | `refusals`, `warnings` and the `signature` (`null` with a refusal) |
 | `persona.crossing` | `data` (`class`, `expires`, `recipients`, `share`, `source`), `recipients`, `day` and optional `never` (it falls under `never` in `bundles.json`) | why a copy may not go to these recipients on that day; empty when it may |
 | `workspaces.ownRow` | `catalog`: the text of `workspaces.json` (`null` without the file), `row`: the own row of the workspace | `text` (the catalog with the own row in it), `changed` and `errors` (an invalid catalog stays as it was) |
+| `studio.check` | `apps`: per name the content of an `app.yaml` (parsed) of an app with code | per name `true` when it is valid against `studio-app.schema.json` and the two rules the schema cannot express, otherwise `false` |
 
 JSON files at the root (`bundles.json`, `readers.json`, `twin.json`, `brain.json`, `metrics.json`, `workspaces.json`) are text in
 `files`; attachments are the paths under `attachments/` and `client/<client>/attachments/`. The check of a brain

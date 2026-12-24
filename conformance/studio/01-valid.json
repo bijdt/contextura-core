@@ -1,0 +1,115 @@
+{
+  "description": "App with code (studio-app/1): the smallest app, one with every right, and an unknown icon or group, which never makes an app invalid.",
+  "function": "studio.check",
+  "input": {
+    "apps": {
+      "smallest": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1
+      },
+      "every right": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "color": "blue",
+        "icon": "book",
+        "group": "leisure",
+        "made-by": "hand",
+        "rights": {
+          "data": true,
+          "inbox": true,
+          "sources": {
+            "books": {
+              "kind": "notes",
+              "tag": "book",
+              "fields": [
+                "date"
+              ]
+            },
+            "evenings": {
+              "kind": "connection",
+              "service": "calendar",
+              "search": [
+                "reading club"
+              ],
+              "days": 31
+            },
+            "home": {
+              "kind": "connection",
+              "service": "home-assistant",
+              "entities": [
+                "sensor.light"
+              ],
+              "write": [
+                {
+                  "entity": "light.reading_lamp",
+                  "operation": "on-off",
+                  "label": "Reading lamp"
+                },
+                {
+                  "entity": "climate.living",
+                  "operation": "temperature",
+                  "label": "Living",
+                  "min": 17,
+                  "max": 21.5
+                },
+                {
+                  "entity": "cover.shutter",
+                  "operation": "position",
+                  "label": "Shutter"
+                },
+                {
+                  "entity": "cover.shutter",
+                  "operation": "open-close",
+                  "label": "Shutter"
+                },
+                {
+                  "entity": "input_number.minutes",
+                  "operation": "number",
+                  "label": "Minutes",
+                  "min": 5,
+                  "max": 60,
+                  "step": 5
+                },
+                {
+                  "entity": "input_datetime.alarm",
+                  "operation": "datetime",
+                  "label": "Alarm clock"
+                },
+                {
+                  "entity": "script.evening",
+                  "operation": "start",
+                  "label": "Evening"
+                },
+                {
+                  "entity": "scene.reading",
+                  "operation": "activate",
+                  "label": "Reading"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "unknown icon": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "icon": "no-such-drawing"
+      },
+      "unknown group": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "group": "work"
+      }
+    }
+  },
+  "expected": {
+    "smallest": true,
+    "every right": true,
+    "unknown icon": true,
+    "unknown group": true
+  }
+}

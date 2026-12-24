@@ -1,6 +1,6 @@
 # contextura-core: specification
 
-Version 0.22 (draft), 2026-12-22. Belongs to contextura-core 0.25.0. Text under CC BY 4.0; the
+Version 0.23 (draft), 2026-12-24. Belongs to contextura-core 0.26.0. Text under CC BY 4.0; the
 reference implementation under MIT.
 
 This document describes the format itself, apart from the code: whoever reads it must be able to build
@@ -30,7 +30,8 @@ conformance tests get the functions `tile.read` and `tile.check`. Version 0.20 a
 `workspaces.ownRow`. Version 0.21 gives a persona note and a pack a class and an expiry date per recipient (§9,
 `class` and `expires`), makes the stoplist stricter, and adds the conformance functions `persona.scan` and
 `persona.crossing`; a note without a class stays valid, but no longer crosses. Version 0.22 refuses a stoplist entry of
-more words also when it is stuck to another word (§9), and adds the field `imported-from` to a note (§3, `note/4`).
+more words also when it is stuck to another word (§9), and adds the field `imported-from` to a note (§3, `note/4`). Version 0.23 adds the app with code
+(`apps/<id>/`, §11, `studio-app/1`), with the conformance function `studio.check`.
 
 ## 1. Concepts
 
@@ -75,7 +76,7 @@ workspace or the context. At home there is no shared context: the workspace and 
 | `people/` | people | yes |
 | `attachments/` | originals (`attachments/<name>/`) | no |
 | `requests/` | work for another project (messages) | no |
-| `apps/` | settings of apps, `apps/<app-id>.yaml`; an own app from the kit also `apps/<app-id>.data.yaml` | no |
+| `apps/` | settings of apps, `apps/<app-id>.yaml`; an own app from the kit also `apps/<app-id>.data.yaml`; an app with code is a folder `apps/<app-id>/` (§11) | no |
 | `persona/` | the imported persona layer, read-only | yes, with its own contract (§9) |
 | `client/` | the knowledge of clients: one folder `client/<client>/` per client, with the ordinary folders inside | yes, with `source: client` |
 | `persona-proposal/`, `pack-proposal/`, `packs/`, `data-proposal/`, `data/`, `docs/` | proposals, packs, data packs, explanation | no |
@@ -425,6 +426,49 @@ site, is only in the list. A floorplan allows the actions `add`, `note` and `sha
 `source: client` and nothing that is never shared: it is in the brain and goes along in export and clone. The
 schemas are derived from the first application that uses the kit.
 
+### App with code
+
+An own app with its own code is a folder `apps/<id>/` (the id: lowercase letters, digits and hyphens, at most 40
+characters) with three files:
+
+- `app.yaml`: name, looks and rights (`studio-app.schema.json`), with `studio: 1`;
+- `app.js`: the code, readable and without a build step;
+- `data.yaml`: its own data, a mapping, readable without the app; absent until the app keeps something.
+
+```yaml
+studio: 1
+title: Reading club
+color: blue
+icon: book
+group: leisure
+components: 1 # the version of the building blocks the code uses
+made-by: ai # or hand
+rights:
+  data: true # read and keep its own data
+  inbox: true # a short note in the inbox, after a yes per note
+  sources: # at most five
+    books: { kind: notes, tag: book, fields: [date] }
+    evenings: { kind: connection, service: calendar, search: [reading club], days: 31 }
+    home:
+      kind: connection
+      service: home-assistant
+      entities: [sensor.light]
+      write: [{ entity: light.reading_lamp, operation: on-off, label: Reading lamp }]
+```
+
+The rights are **closed by default**: what is not in `rights`, the app **must not** do, and an unknown right makes the
+whole app invalid, so that a reader never runs an app with a right it does not know. A source gives notes (a `type`, a
+`tag` or a `folder`: always the title, plus the frontmatter fields in `fields`, never the text), appointments
+(`search` words in the title) or the state of entities in Home Assistant. `write` follows the operations, domains and
+limits of the kit; `min` lies below `max`, and an entity is in `write` once per operation (`checkStudioApp` checks
+these two next to the schema). A lock or an alarm is never in `write`, and an application refuses a cover that is a
+garage door, a gate or a door. An unknown `icon` or `group` never makes an app invalid: they are only looks.
+
+The code **must not** run in the brain or in a tool that reads it: only in a closed-off window of an application,
+after the user approved exactly that code with those rights. That approval is **not in the format**: the application
+keeps it outside the brain, so a file in the brain can never approve itself. The data contains nothing with
+`source: client` and nothing that is never shared.
+
 ## 12. Export
 
 An export is a brain: all notes with their frontmatter in the same folders, the attachments, the
@@ -460,8 +504,8 @@ registry but with the workspace that publishes (see `checkDocumentation` and `st
 - Every schema carries its name and version in its `$id`, a fixed web address:
   `https://schema.contextura.io/<name>/<version>.json`. A schema version no longer changes once it is
   published; a change that makes a file that was valid until then invalid is a new version. The schemas of
-  0.22: `note/4`, `twin/3`, `brain/2`, `app/3`, `readers/1`, `bundles/1`, `metrics/1`, `documentation/1`,
-  `projects/1`, `tile/3`, `kit/3`, `kit-data/1` and `workspaces/1` (0.15 to 0.21 had `note/3`; `workspaces/1` is new in 0.20; 0.16 to 0.18 had `tile/2`, 0.16 and 0.17 `app/2` and `kit/2`, 0.15
+  0.23: `note/4`, `twin/3`, `brain/2`, `app/3`, `readers/1`, `bundles/1`, `metrics/1`, `documentation/1`,
+  `projects/1`, `tile/3`, `kit/3`, `kit-data/1`, `studio-app/1` and `workspaces/1` (`studio-app/1` is new in 0.23; 0.15 to 0.21 had `note/3`; `workspaces/1` is new in 0.20; 0.16 to 0.18 had `tile/2`, 0.16 and 0.17 `app/2` and `kit/2`, 0.15
   also `tile/1` and `kit/1`).
 - The code (`contextura-core`) follows semver and names the version of this text that it implements.
 
