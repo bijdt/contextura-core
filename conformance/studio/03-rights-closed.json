@@ -11,6 +11,24 @@
           "internet": true
         }
       },
+      "stories as text": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "rights": {
+          "stories": "yes"
+        }
+      },
+      "stories as a list of names": {
+        "studio": 1,
+        "title": "Reading club",
+        "components": 1,
+        "rights": {
+          "stories": [
+            "grandmother"
+          ]
+        }
+      },
       "file of the brain": {
         "studio": 1,
         "title": "Reading club",
@@ -374,6 +392,8 @@
   },
   "expected": {
     "unknown right": false,
+    "stories as text": false,
+    "stories as a list of names": false,
     "file of the brain": false,
     "notes without type, tag or folder": false,
     "eight fields": false,
