@@ -1,6 +1,6 @@
 # contextura-core: specification
 
-Version 0.23 (draft), 2026-12-24. Belongs to contextura-core 0.26.0. Text under CC BY 4.0; the
+Version 0.24 (draft), 2026-12-28. Belongs to contextura-core 0.27.0. Text under CC BY 4.0; the
 reference implementation under MIT.
 
 This document describes the format itself, apart from the code: whoever reads it must be able to build
@@ -31,7 +31,8 @@ conformance tests get the functions `tile.read` and `tile.check`. Version 0.20 a
 `class` and `expires`), makes the stoplist stricter, and adds the conformance functions `persona.scan` and
 `persona.crossing`; a note without a class stays valid, but no longer crosses. Version 0.22 refuses a stoplist entry of
 more words also when it is stuck to another word (§9), and adds the field `imported-from` to a note (§3, `note/4`). Version 0.23 adds the app with code
-(`apps/<id>/`, §11, `studio-app/1`), with the conformance function `studio.check`.
+(`apps/<id>/`, §11, `studio-app/1`), with the conformance function `studio.check`. Version 0.24 adds the right `stories`
+to an app with code (§11, `studio-app/2`); an app that was valid stays valid.
 
 ## 1. Concepts
 
@@ -446,6 +447,7 @@ made-by: ai # or hand
 rights:
   data: true # read and keep its own data
   inbox: true # a short note in the inbox, after a yes per note
+  stories: true # open a family story
   sources: # at most five
     books: { kind: notes, tag: book, fields: [date] }
     evenings: { kind: connection, service: calendar, search: [reading club], days: 31 }
@@ -463,6 +465,10 @@ whole app invalid, so that a reader never runs an app with a right it does not k
 limits of the kit; `min` lies below `max`, and an entity is in `write` once per operation (`checkStudioApp` checks
 these two next to the schema). A lock or an alarm is never in `write`, and an application refuses a cover that is a
 garage door, a gate or a door. An unknown `icon` or `group` never makes an app invalid: they are only looks.
+
+`stories` lets the app ask to open a family story by its name. The application shows the story itself, and only to a reader
+who may see it; through this right the app **must not** receive the text or the title, only whether the story opened. An
+application without family stories opens nothing.
 
 The code **must not** run in the brain or in a tool that reads it: only in a closed-off window of an application,
 after the user approved exactly that code with those rights. That approval is **not in the format**: the application
@@ -504,8 +510,8 @@ registry but with the workspace that publishes (see `checkDocumentation` and `st
 - Every schema carries its name and version in its `$id`, a fixed web address:
   `https://schema.contextura.io/<name>/<version>.json`. A schema version no longer changes once it is
   published; a change that makes a file that was valid until then invalid is a new version. The schemas of
-  0.23: `note/4`, `twin/3`, `brain/2`, `app/3`, `readers/1`, `bundles/1`, `metrics/1`, `documentation/1`,
-  `projects/1`, `tile/3`, `kit/3`, `kit-data/1`, `studio-app/1` and `workspaces/1` (`studio-app/1` is new in 0.23; 0.15 to 0.21 had `note/3`; `workspaces/1` is new in 0.20; 0.16 to 0.18 had `tile/2`, 0.16 and 0.17 `app/2` and `kit/2`, 0.15
+  0.24: `note/4`, `twin/3`, `brain/2`, `app/3`, `readers/1`, `bundles/1`, `metrics/1`, `documentation/1`,
+  `projects/1`, `tile/3`, `kit/3`, `kit-data/1`, `studio-app/2` and `workspaces/1` (0.23 had `studio-app/1`; 0.15 to 0.21 had `note/3`; `workspaces/1` is new in 0.20; 0.16 to 0.18 had `tile/2`, 0.16 and 0.17 `app/2` and `kit/2`, 0.15
   also `tile/1` and `kit/1`).
 - The code (`contextura-core`) follows semver and names the version of this text that it implements.
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schema.contextura.io/studio-app/1.json",
+  "$id": "https://schema.contextura.io/studio-app/2.json",
   "title": "Contextura app with code (studio): apps/<id>/app.yaml",
   "description": "An app with code: apps/<id>/app.yaml (this schema) next to app.js (the code) and data.yaml (its own data). The rights are closed by default: what is not in rights, the app may not do, and an unknown right makes the app invalid. The approval of the user is not in the format: the application keeps it, outside the brain. Not in this schema: min lies below max, and an entity is in write once per operation.",
   "type": "object",
@@ -22,11 +22,12 @@
     "components": { "description": "The version of the building blocks the code uses.", "const": 1 },
     "made-by": { "default": "ai", "type": "string", "enum": ["ai", "hand"] },
     "rights": {
-      "default": { "data": false, "inbox": false, "sources": {} },
+      "default": { "data": false, "inbox": false, "stories": false, "sources": {} },
       "type": "object",
       "properties": {
         "data": { "description": "Read and keep its own data (data.yaml).", "default": false, "type": "boolean" },
         "inbox": { "description": "Put a short note in the inbox, after a yes of the user per note.", "default": false, "type": "boolean" },
+        "stories": { "description": "Open a family story by its name. The application shows the story itself; the app only hears whether it opened, never the text.", "default": false, "type": "boolean" },
         "sources": {
           "description": "What the app reads, by a name of its own.",
           "default": {},

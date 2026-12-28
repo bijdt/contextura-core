@@ -1,5 +1,5 @@
 {
-  "description": "App with code (studio-app/1): the smallest app, one with every right, and an unknown icon or group, which never makes an app invalid.",
+  "description": "App with code (studio-app/2): the smallest app, one with every right, and an unknown icon or group, which never makes an app invalid.",
   "function": "studio.check",
   "input": {
     "apps": {
@@ -19,6 +19,7 @@
         "rights": {
           "data": true,
           "inbox": true,
+          "stories": true,
           "sources": {
             "books": {
               "kind": "notes",
